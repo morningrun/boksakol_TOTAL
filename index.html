@@ -438,7 +438,7 @@
 
 <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxk2ZwIvgIc6FtzgrmF63V_YicWzLawgWL5gBshtfHT4yopmdsFHo_t0HsAIY8tKvJN/exec";
-    const CACHE_KEY = "boksagol_total_cache_v2";
+    const CACHE_KEY = "boksagol_total_cache_v3";
 
     let globalMembers = [];
     let globalRaces = [];
@@ -447,6 +447,7 @@
     let selectedRaceId = "";
     let activePaneIndex = 0;
     let isOtherRacesHidden = false;
+    let hasFetchedInitialServerData = false;
 
     function escapeHtml(str) {
         if (!str) return "";
@@ -502,7 +503,7 @@
         let hp = String(race.homepage || "");
         let hpLabel = String(race.homepageLabel || "");
         let memo = String(race.memo || "");
-        let etcNotes = ["", "", ""];
+        let etcNotes = Array.isArray(race.etcNotes) ? [...race.etcNotes] : ["", "", ""];
 
         const memoMarkerIdx = memo.indexOf("||ETCNOTES:");
         if (memoMarkerIdx !== -1) {
@@ -541,8 +542,16 @@
         race.homepage = hp;
         race.homepageLabel = hpLabel;
         race.memo = stripRawMarkers(memo);
-        race.etcNotes = etcNotes.map(n => stripRawMarkers(n));
+        race.etcNotes = [0, 1, 2].map(i => stripRawMarkers(etcNotes[i] || ""));
         return race;
+    }
+
+    function getEtcNotesCombined(race) {
+        const notes = Array.isArray(race.etcNotes) ? race.etcNotes : ["", "", ""];
+        const cleaned = notes.map(n => stripRawMarkers(n)).filter(Boolean);
+        if (cleaned.length > 0) return cleaned;
+        const fallbackMemo = stripRawMarkers(race.memo || "");
+        return fallbackMemo ? [fallbackMemo] : [];
     }
 
     function packLocationWithExtra(location, homepage, homepageLabel, memo) {
@@ -725,12 +734,15 @@
             const response = await fetch(API_URL + "?action=getData");
             const data = await response.json();
             applyDataPayload(data, forceNearestDefault);
+            hasFetchedInitialServerData = true;
             saveCacheData({ members: globalMembers, races: globalRaces, applications: globalApplications, adminPassword });
             setSyncIndicator("");
             refreshUI();
         } catch (error) {
             console.error("데이터 동기화 실패:", error);
+            hasFetchedInitialServerData = true;
             setSyncIndicator("");
+            refreshUI();
         }
     }
 
@@ -859,6 +871,17 @@
         }
     }
 
+    function buildEtcBodyHtml(race, deadlineDisplay, homepageHtml) {
+        const combinedNotes = getEtcNotesCombined(race);
+        const notesHtml = combinedNotes.map(n => `<div>${formatMultilineHtml(n)}</div>`).join('');
+        const directMemo = stripRawMarkers(race.memo || "");
+        const showExtraMemo = directMemo && !combinedNotes.includes(directMemo) ? `<div>${formatMultilineHtml(directMemo)}</div>` : "";
+        const pendingNotice = (!hasFetchedInitialServerData && !notesHtml && !showExtraMemo)
+            ? `<div style="color:#64748b; font-size:0.8rem;">• 안내 내용을 불러오는 중입니다...</div>`
+            : "";
+        return `<div>• 마감일: ${deadlineDisplay}</div>${notesHtml}${showExtraMemo}${homepageHtml}${pendingNotice}`;
+    }
+
     function createRaceCardElement(race, isEnded, isTopMost) {
         const card = document.createElement('div');
         const isSelected = (race.id === selectedRaceId);
@@ -893,10 +916,9 @@
             : "";
 
         const memoHtml = stripRawMarkers(race.memo) ? `<div>${formatMultilineHtml(race.memo)}</div>` : "";
-        const etcNotesHtml = (race.etcNotes || []).map(n => stripRawMarkers(n)).filter(Boolean).map(n => `<div>${formatMultilineHtml(n)}</div>`).join('');
 
-        let bodyDetailHtml = isEtc
-            ? `<div>• 마감일: ${deadlineDisplay}</div>${etcNotesHtml}${homepageHtml}${memoHtml}`
+        const bodyDetailHtml = isEtc
+            ? buildEtcBodyHtml(race, deadlineDisplay, homepageHtml)
             : `<div>• 일자: ${escapeHtml(race.date)}</div><div>• 장소: ${escapeHtml(race.location || '장소 미정')}</div><div style="margin-top: 1px;"><div>• 항목 및 참가비</div><div style="padding-left: 12px; margin-top: 1px;">${parseCourses(race.courses).map(c => `<div style="font-size: 0.82rem; font-weight: 700; margin-top: 2px;">- ${escapeHtml(c)}</div>`).join('') || '<div>- 참석</div>'}</div></div><div style="margin-top: 1px;">• 마감일: ${deadlineDisplay}</div>${homepageHtml}${memoHtml}`;
 
         card.innerHTML = `
