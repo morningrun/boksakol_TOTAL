@@ -438,7 +438,7 @@
 
 <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxk2ZwIvgIc6FtzgrmF63V_YicWzLawgWL5gBshtfHT4yopmdsFHo_t0HsAIY8tKvJN/exec";
-    const CACHE_KEY = "boksagol_total_cache_v1";
+    const CACHE_KEY = "boksagol_total_cache_v2";
 
     let globalMembers = [];
     let globalRaces = [];
@@ -455,8 +455,17 @@
             .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
+    function stripRawMarkers(str) {
+        return String(str || "")
+            .replace(/\|\|ETCNOTES:[\s\S]*$/i, "")
+            .replace(/\|\|MEMO:[\s\S]*$/i, "")
+            .replace(/\|\|HPLABEL:[^\|]*/gi, "")
+            .replace(/\|\|HP:[^\|]*/gi, "")
+            .trim();
+    }
+
     function formatMultilineHtml(str) {
-        return escapeHtml(String(str || "").trim()).replace(/\r?\n/g, "<br>");
+        return escapeHtml(stripRawMarkers(str)).replace(/\r?\n/g, "<br>");
     }
 
     function normalizeUrl(rawUrl) {
@@ -474,6 +483,19 @@
         return "대회홈페이지";
     }
 
+    function decodeEtcNotesPayload(raw) {
+        if (!raw) return null;
+        try {
+            const parsed = JSON.parse(decodeURIComponent(raw.trim()));
+            if (Array.isArray(parsed)) return [parsed[0] || "", parsed[1] || "", parsed[2] || ""];
+        } catch (e) {}
+        try {
+            const parsed = JSON.parse(raw.trim());
+            if (Array.isArray(parsed)) return [parsed[0] || "", parsed[1] || "", parsed[2] || ""];
+        } catch (e) {}
+        return null;
+    }
+
     function unpackRaceExtra(race) {
         if (!race) return race;
         let loc = String(race.location || "");
@@ -482,28 +504,49 @@
         let memo = String(race.memo || "");
         let etcNotes = ["", "", ""];
 
-        const etcMatch = memo.match(/\|\|ETCNOTES:(.*)$/s);
-        if (etcMatch) {
-            try {
-                const parsed = JSON.parse(decodeURIComponent(etcMatch[1]));
-                if (Array.isArray(parsed)) etcNotes = [parsed[0] || "", parsed[1] || "", parsed[2] || ""];
-            } catch (e) {}
-            memo = memo.replace(/\|\|ETCNOTES:.*$/s, "").trim();
+        const memoMarkerIdx = memo.indexOf("||ETCNOTES:");
+        if (memoMarkerIdx !== -1) {
+            const decoded = decodeEtcNotesPayload(memo.slice(memoMarkerIdx + 11));
+            if (decoded) etcNotes = decoded;
+            memo = memo.slice(0, memoMarkerIdx).trim();
         }
 
-        const memoMatch = loc.match(/\|\|MEMO:(.*)$/s);
-        if (memoMatch) { if (!memo) memo = memoMatch[1].trim(); loc = loc.replace(/\|\|MEMO:.*$/s, "").trim(); }
-        const labelMatch = loc.match(/\|\|HPLABEL:(.*)$/);
-        if (labelMatch) { if (!hpLabel) hpLabel = labelMatch[1].trim(); loc = loc.replace(/\|\|HPLABEL:.*$/, "").trim(); }
-        const hpMatch = loc.match(/\|\|HP:(.*)$/);
-        if (hpMatch) { if (!hp) hp = hpMatch[1].trim(); loc = loc.replace(/\|\|HP:.*$/, "").trim(); }
+        const locMarkerIdx = loc.indexOf("||ETCNOTES:");
+        if (locMarkerIdx !== -1) {
+            const decoded = decodeEtcNotesPayload(loc.slice(locMarkerIdx + 11));
+            if (decoded && !etcNotes.some(Boolean)) etcNotes = decoded;
+            loc = loc.slice(0, locMarkerIdx).trim();
+        }
 
-        race.location = loc; race.homepage = hp; race.homepageLabel = hpLabel; race.memo = memo; race.etcNotes = etcNotes;
+        const memoMatch = loc.match(/\|\|MEMO:([\s\S]*)$/);
+        if (memoMatch) {
+            const rawMemo = memoMatch[1];
+            const innerIdx = rawMemo.indexOf("||ETCNOTES:");
+            if (innerIdx !== -1) {
+                const decoded = decodeEtcNotesPayload(rawMemo.slice(innerIdx + 11));
+                if (decoded && !etcNotes.some(Boolean)) etcNotes = decoded;
+                if (!memo) memo = rawMemo.slice(0, innerIdx).trim();
+            } else if (!memo) {
+                memo = rawMemo.trim();
+            }
+            loc = loc.replace(/\|\|MEMO:[\s\S]*$/, "").trim();
+        }
+
+        const labelMatch = loc.match(/\|\|HPLABEL:([^\|]*)/);
+        if (labelMatch) { if (!hpLabel) hpLabel = labelMatch[1].trim(); loc = loc.replace(/\|\|HPLABEL:[^\|]*/, "").trim(); }
+        const hpMatch = loc.match(/\|\|HP:([^\|]*)/);
+        if (hpMatch) { if (!hp) hp = hpMatch[1].trim(); loc = loc.replace(/\|\|HP:[^\|]*/, "").trim(); }
+
+        race.location = stripRawMarkers(loc);
+        race.homepage = hp;
+        race.homepageLabel = hpLabel;
+        race.memo = stripRawMarkers(memo);
+        race.etcNotes = etcNotes.map(n => stripRawMarkers(n));
         return race;
     }
 
     function packLocationWithExtra(location, homepage, homepageLabel, memo) {
-        let packed = String(location || "").trim();
+        let packed = stripRawMarkers(location);
         const hp = String(homepage || "").trim();
         const lbl = String(homepageLabel || "").trim();
         const mm = String(memo || "").trim();
@@ -514,8 +557,8 @@
     }
 
     function packEtcMemo(memo, etcNotes) {
-        const base = String(memo || "").trim();
-        const cleanNotes = (etcNotes || []).map(v => String(v || "").trim());
+        const base = stripRawMarkers(memo);
+        const cleanNotes = (etcNotes || []).map(v => stripRawMarkers(v));
         if (!cleanNotes.some(Boolean)) return base;
         return `${base}||ETCNOTES:${encodeURIComponent(JSON.stringify(cleanNotes))}`;
     }
@@ -849,8 +892,8 @@
             ? `<div style="margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"><span>• ${escapeHtml(getHomepageLabel(race))}:</span><a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="homepage-link-btn" onclick="event.stopPropagation();">🔗 바로가기</a></div>`
             : "";
 
-        const memoHtml = String(race.memo || "").trim() ? `<div>${formatMultilineHtml(race.memo)}</div>` : "";
-        const etcNotesHtml = (race.etcNotes || []).filter(Boolean).map(n => `<div>${formatMultilineHtml(n)}</div>`).join('');
+        const memoHtml = stripRawMarkers(race.memo) ? `<div>${formatMultilineHtml(race.memo)}</div>` : "";
+        const etcNotesHtml = (race.etcNotes || []).map(n => stripRawMarkers(n)).filter(Boolean).map(n => `<div>${formatMultilineHtml(n)}</div>`).join('');
 
         let bodyDetailHtml = isEtc
             ? `<div>• 마감일: ${deadlineDisplay}</div>${etcNotesHtml}${homepageHtml}${memoHtml}`
