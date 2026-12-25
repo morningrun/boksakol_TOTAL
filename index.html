@@ -101,55 +101,16 @@
             user-select: none;
         }
         
-        .race-card-item:not(.selected-target).type-race-card {
-            border-color: #cbd5e1 !important;
-            border-left: 4px solid #3b82f6 !important;
-            background: #ffffff;
-            opacity: 0.96;
-        }
-        .race-card-item:not(.selected-target).type-event-card {
-            border-color: #cbd5e1 !important;
-            border-left: 4px solid #a855f7 !important;
-            background: #ffffff;
-            opacity: 0.96;
-        }
-        .race-card-item:not(.selected-target).type-etc-card {
-            border-color: #cbd5e1 !important;
-            border-left: 4px solid #0d9488 !important;
-            background: #ffffff;
-            opacity: 0.96;
-        }
-        .race-card-item:not(.selected-target):hover {
-            opacity: 1;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
-        }
+        .race-card-item:not(.selected-target).type-race-card { border-color: #cbd5e1 !important; border-left: 4px solid #3b82f6 !important; background: #ffffff; opacity: 0.96; }
+        .race-card-item:not(.selected-target).type-event-card { border-color: #cbd5e1 !important; border-left: 4px solid #a855f7 !important; background: #ffffff; opacity: 0.96; }
+        .race-card-item:not(.selected-target).type-etc-card { border-color: #cbd5e1 !important; border-left: 4px solid #0d9488 !important; background: #ffffff; opacity: 0.96; }
+        .race-card-item:not(.selected-target):hover { opacity: 1; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
 
-        .race-card-item.selected-target.selected-race { 
-            border: 2px solid #1d4ed8 !important; 
-            box-shadow: 0 10px 24px rgba(29, 78, 216, 0.24); 
-            background: #ffffff !important;
-            opacity: 1 !important;
-        }
-        .race-card-item.selected-target.selected-event { 
-            border: 2px solid #7e22ce !important; 
-            box-shadow: 0 10px 24px rgba(126, 34, 206, 0.24); 
-            background: #ffffff !important;
-            opacity: 1 !important;
-        }
-        .race-card-item.selected-target.selected-etc { 
-            border: 2px solid #0f766e !important; 
-            box-shadow: 0 10px 24px rgba(15, 118, 110, 0.24); 
-            background: #ffffff !important;
-            opacity: 1 !important;
-        }
+        .race-card-item.selected-target.selected-race { border: 2px solid #1d4ed8 !important; box-shadow: 0 10px 24px rgba(29, 78, 216, 0.24); background: #ffffff !important; opacity: 1 !important; }
+        .race-card-item.selected-target.selected-event { border: 2px solid #7e22ce !important; box-shadow: 0 10px 24px rgba(126, 34, 206, 0.24); background: #ffffff !important; opacity: 1 !important; }
+        .race-card-item.selected-target.selected-etc { border: 2px solid #0f766e !important; box-shadow: 0 10px 24px rgba(15, 118, 110, 0.24); background: #ffffff !important; opacity: 1 !important; }
 
-        .race-card-item.ended-race { 
-            background: #e2e8f0 !important; 
-            border: 1.5px solid #94a3b8 !important; 
-            border-left: 4px solid #64748b !important;
-            opacity: 0.94; 
-            box-shadow: none;
-        }
+        .race-card-item.ended-race { background: #e2e8f0 !important; border: 1.5px solid #94a3b8 !important; border-left: 4px solid #64748b !important; opacity: 0.94; box-shadow: none; }
         .race-card-item.ended-race .race-card-header { background: #e2e8f0 !important; color: #334155 !important; }
         .race-card-item.ended-race .race-card-title-area { color: #334155 !important; }
         .race-card-item.ended-race.selected-target { background: #e2e8f0 !important; border: 2px solid #64748b !important; opacity: 1 !important; }
@@ -169,11 +130,7 @@
 
         .race-card-item.selected-target:not(.ended-race) .badge-type-race,
         .race-card-item.selected-target:not(.ended-race) .badge-type-event,
-        .race-card-item.selected-target:not(.ended-race) .badge-type-etc {
-            background: #ffffff;
-            border-color: #ffffff;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
-        }
+        .race-card-item.selected-target:not(.ended-race) .badge-type-etc { background: #ffffff; border-color: #ffffff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16); }
         .race-card-item.selected-target:not(.ended-race) .badge-type-race { color: #1e40af; }
         .race-card-item.selected-target:not(.ended-race) .badge-type-event { color: #6b21a8; }
         .race-card-item.selected-target:not(.ended-race) .badge-type-etc { color: #0f766e; }
@@ -191,25 +148,13 @@
         .race-card-item.selected-target:not(.ended-race) .race-toggle-icon { color: #ffffff !important; }
         .race-card-item.expanded .race-toggle-icon { transform: rotate(180deg); }
 
-        .race-card-body { 
-            padding: 12px 14px 14px 16px; 
-            display: none; 
-            border-top: 1.5px solid #bfdbfe; 
-            border-left: 5px solid #1d4ed8;
-            background: #eef6ff; 
-            width: 100%; 
-            box-sizing: border-box; 
-            color: #0f172a; 
-        }
+        .race-card-body { padding: 12px 14px 14px 16px; display: none; border-top: 1.5px solid #bfdbfe; border-left: 5px solid #1d4ed8; background: #eef6ff; width: 100%; box-sizing: border-box; color: #0f172a; }
         .race-card-item.selected-event:not(.ended-race) .race-card-body { border-top-color: #e9d5ff; border-left-color: #7e22ce; background: #f6eeff; }
         .race-card-item.selected-etc:not(.ended-race) .race-card-body { border-top-color: #99f6e4; border-left-color: #0f766e; background: #f0fdfa; }
         .race-card-item.expanded .race-card-body { display: flex; flex-direction: column; gap: 4px; }
         .race-card-item.ended-race .race-card-body { background: #f1f5f9 !important; border-top-color: #cbd5e1 !important; border-left-color: #64748b !important; color: #334155 !important; }
 
-        .homepage-link-btn {
-            display: inline-flex; align-items: center; gap: 4px; background: #ffffff; color: #1d4ed8;
-            border: 1.5px solid #60a5fa; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; text-decoration: none;
-        }
+        .homepage-link-btn { display: inline-flex; align-items: center; gap: 4px; background: #ffffff; color: #1d4ed8; border: 1.5px solid #60a5fa; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; text-decoration: none; }
         .selected-event:not(.ended-race) .homepage-link-btn { color: #7e22ce; border-color: #c084fc; }
         .selected-etc:not(.ended-race) .homepage-link-btn { color: #0f766e; border-color: #5eead4; }
 
@@ -222,12 +167,7 @@
         .ended-section-container.expanded .ended-section-body { display: flex; }
         .ended-section-container.expanded .ended-toggle-icon { transform: rotate(180deg); }
 
-        /* 접수 현황 명단 스크롤 제한 (길어지면 상단만 보이고 내부 스크롤) */
-        .status-members-scroll {
-            max-height: 280px;
-            overflow-y: auto;
-            padding-right: 2px;
-        }
+        .status-members-scroll { max-height: 280px; overflow-y: auto; padding-right: 2px; }
 
         .member-card { display: flex; flex-direction: column; padding: 4px 8px; margin-bottom: 3px; background: #ffffff; border: 1.5px solid var(--border); border-radius: 6px; gap: 2px; }
         .member-info { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-height: 22px; }
@@ -267,7 +207,7 @@
         .admin-panel { background: var(--primary); color: white; padding: 16px; border-radius: 14px; margin-top: 24px; margin-bottom: 12px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2); }
         .admin-panel h3 { margin: 12px 0 8px 0; font-size: 0.95rem; color: #38bdf8; }
         .admin-input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-        .admin-input-group input, .admin-input-group select { padding: 9px 12px; border-radius: 8px; border: none; font-size: 0.88rem; outline: none; }
+        .admin-input-group input, .admin-input-group select, .admin-input-group textarea { padding: 9px 12px; border-radius: 8px; border: none; font-size: 0.88rem; outline: none; font-family: inherit; }
         .admin-link-box { display: flex; flex-direction: column; gap: 6px; background: #1e293b; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
         .admin-link-top { display: flex; gap: 6px; }
         .admin-link-top select { background: #0f172a; color: white; font-weight: 700; flex: 1; }
@@ -277,17 +217,23 @@
         .course-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; font-weight: 700; }
         .course-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; min-width: 70px; }
         .course-row input[type="text"] { padding: 4px 8px; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.8rem; text-align: right; width: 90px; }
-        
-        /* 등록된 대회/행사 목록 스크롤 제한 (약 2~3개 노출) */
-        #admin-race-list {
-            max-height: 280px;
-            overflow-y: auto;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            background: #0f172a;
-            padding: 8px;
-        }
 
+        .etc-free-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            resize: vertical;
+            min-height: 58px;
+            font-family: inherit;
+        }
+        
+        #admin-race-list { max-height: 280px; overflow-y: auto; border: 1px solid #334155; border-radius: 10px; background: #0f172a; padding: 8px; }
         .race-admin-row, .member-admin-row { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
         .race-admin-row:last-child { margin-bottom: 0; }
         
@@ -410,32 +356,12 @@
             <div id="race-course-setting-wrapper">
                 <div style="font-size:0.82rem; font-weight:700; color:#38bdf8; margin-top:6px;">마라톤 코스 및 참가비 설정</div>
                 <div class="course-setting-grid">
-                    <div class="course-row">
-                        <label><input type="checkbox" class="race-course-chk" value="5km" checked> 5km</label>
-                        <input type="text" id="price-5km" placeholder="참가비" value="50,000">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="race-course-chk" value="10km" checked> 10km</label>
-                        <input type="text" id="price-10km" placeholder="참가비" value="50,000">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="race-course-chk" value="하프" checked> 하프</label>
-                        <input type="text" id="price-half" placeholder="참가비" value="50,000">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="race-course-chk" value="풀코스" checked> 풀코스</label>
-                        <input type="text" id="price-full" placeholder="참가비" value="50,000">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="race-course-chk" value="기타1" id="chk-custom-1"> 기타1:</label>
-                        <input type="text" id="custom-course-1-name" placeholder="명칭" style="width:70px; text-align:left;" disabled>
-                        <input type="text" id="price-custom-1" placeholder="참가비" value="50,000" disabled>
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="race-course-chk" value="기타2" id="chk-custom-2"> 기타2:</label>
-                        <input type="text" id="custom-course-2-name" placeholder="명칭" style="width:70px; text-align:left;" disabled>
-                        <input type="text" id="price-custom-2" placeholder="참가비" value="50,000" disabled>
-                    </div>
+                    <div class="course-row"><label><input type="checkbox" class="race-course-chk" value="5km" checked> 5km</label><input type="text" id="price-5km" value="50,000"></div>
+                    <div class="course-row"><label><input type="checkbox" class="race-course-chk" value="10km" checked> 10km</label><input type="text" id="price-10km" value="50,000"></div>
+                    <div class="course-row"><label><input type="checkbox" class="race-course-chk" value="하프" checked> 하프</label><input type="text" id="price-half" value="50,000"></div>
+                    <div class="course-row"><label><input type="checkbox" class="race-course-chk" value="풀코스" checked> 풀코스</label><input type="text" id="price-full" value="50,000"></div>
+                    <div class="course-row"><label><input type="checkbox" class="race-course-chk" value="기타1" id="chk-custom-1"> 기타1:</label><input type="text" id="custom-course-1-name" placeholder="명칭" style="width:70px; text-align:left;" disabled><input type="text" id="price-custom-1" value="50,000" disabled></div>
+                    <div class="course-row"><label><input type="checkbox" class="race-course-chk" value="기타2" id="chk-custom-2"> 기타2:</label><input type="text" id="custom-course-2-name" placeholder="명칭" style="width:70px; text-align:left;" disabled><input type="text" id="price-custom-2" value="50,000" disabled></div>
                 </div>
             </div>
 
@@ -443,57 +369,28 @@
             <div id="event-option-setting-wrapper" class="hidden">
                 <div style="font-size:0.82rem; font-weight:700; color:#38bdf8; margin-top:6px;">행사 선택 항목 및 참가비 설정</div>
                 <div class="course-setting-grid">
-                    <div class="course-row">
-                        <label><input type="checkbox" class="event-opt-chk" value="참석" checked> 기본1</label>
-                        <input type="text" id="event-opt-1" value="참석" placeholder="항목명" style="width:110px; text-align:left;">
-                        <input type="text" id="price-ev-1" value="0" placeholder="참가비">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="event-opt-chk" value="참석(가족동반)" checked> 기본2</label>
-                        <input type="text" id="event-opt-2" value="참석(가족동반)" placeholder="항목명" style="width:110px; text-align:left;">
-                        <input type="text" id="price-ev-2" value="0" placeholder="참가비">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="event-opt-chk" value="여분1" id="chk-ev-custom-1"> 기타1:</label>
-                        <input type="text" id="ev-custom-1-name" placeholder="명칭" style="width:110px; text-align:left;" disabled>
-                        <input type="text" id="price-ev-custom-1" placeholder="참가비" value="0" disabled>
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="event-opt-chk" value="여분2" id="chk-ev-custom-2"> 기타2:</label>
-                        <input type="text" id="ev-custom-2-name" placeholder="명칭" style="width:110px; text-align:left;" disabled>
-                        <input type="text" id="price-ev-custom-2" placeholder="참가비" value="0" disabled>
-                    </div>
+                    <div class="course-row"><label><input type="checkbox" class="event-opt-chk" value="참석" checked> 기본1</label><input type="text" id="event-opt-1" value="참석" style="width:110px; text-align:left;"><input type="text" id="price-ev-1" value="0"></div>
+                    <div class="course-row"><label><input type="checkbox" class="event-opt-chk" value="참석(가족동반)" checked> 기본2</label><input type="text" id="event-opt-2" value="참석(가족동반)" style="width:110px; text-align:left;"><input type="text" id="price-ev-2" value="0"></div>
+                    <div class="course-row"><label><input type="checkbox" class="event-opt-chk" value="여분1" id="chk-ev-custom-1"> 기타1:</label><input type="text" id="ev-custom-1-name" placeholder="명칭" style="width:110px; text-align:left;" disabled><input type="text" id="price-ev-custom-1" value="0" disabled></div>
+                    <div class="course-row"><label><input type="checkbox" class="event-opt-chk" value="여분2" id="chk-ev-custom-2"> 기타2:</label><input type="text" id="ev-custom-2-name" placeholder="명칭" style="width:110px; text-align:left;" disabled><input type="text" id="price-ev-custom-2" value="0" disabled></div>
                 </div>
             </div>
 
-            <!-- 기타(투표/설문/참여여부) 선택 항목 설정 영역 (참가비 없음, 빈칸 2개 추가) -->
+            <!-- 기타(투표/설문/참여여부) 선택 항목 + 자유입력 3칸 -->
             <div id="etc-option-setting-wrapper" class="hidden">
                 <div style="font-size:0.82rem; font-weight:700; color:#5eead4; margin-top:6px;">기타 선택지 설정 (투표·참여여부 등 / 참가비 미표시)</div>
                 <div class="course-setting-grid">
-                    <div class="course-row">
-                        <label><input type="checkbox" class="etc-opt-chk" checked> 항목1</label>
-                        <input type="text" id="etc-opt-1" value="찬성" placeholder="항목명" style="flex:1; text-align:left;">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="etc-opt-chk" checked> 항목2</label>
-                        <input type="text" id="etc-opt-2" value="반대" placeholder="항목명" style="flex:1; text-align:left;">
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-1"> 항목3:</label>
-                        <input type="text" id="etc-opt-3" value="기권" placeholder="항목명" style="flex:1; text-align:left;" disabled>
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-2"> 항목4:</label>
-                        <input type="text" id="etc-opt-4" value="" placeholder="직접 입력" style="flex:1; text-align:left;" disabled>
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-3"> 항목5:</label>
-                        <input type="text" id="etc-opt-5" value="" placeholder="직접 입력" style="flex:1; text-align:left;" disabled>
-                    </div>
-                    <div class="course-row">
-                        <label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-4"> 항목6:</label>
-                        <input type="text" id="etc-opt-6" value="" placeholder="직접 입력" style="flex:1; text-align:left;" disabled>
-                    </div>
+                    <div class="course-row"><label><input type="checkbox" class="etc-opt-chk" checked> 항목1</label><input type="text" id="etc-opt-1" value="찬성" placeholder="항목명" style="flex:1; text-align:left;"></div>
+                    <div class="course-row"><label><input type="checkbox" class="etc-opt-chk" checked> 항목2</label><input type="text" id="etc-opt-2" value="반대" placeholder="항목명" style="flex:1; text-align:left;"></div>
+                    <div class="course-row"><label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-1"> 항목3:</label><input type="text" id="etc-opt-3" value="기권" placeholder="항목명" style="flex:1; text-align:left;" disabled></div>
+                    <div class="course-row"><label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-2"> 항목4:</label><input type="text" id="etc-opt-4" value="" placeholder="직접 입력" style="flex:1; text-align:left;" disabled></div>
+                    <div class="course-row"><label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-3"> 항목5:</label><input type="text" id="etc-opt-5" value="" placeholder="직접 입력" style="flex:1; text-align:left;" disabled></div>
+                    <div class="course-row"><label><input type="checkbox" class="etc-opt-chk" id="chk-etc-custom-4"> 항목6:</label><input type="text" id="etc-opt-6" value="" placeholder="직접 입력" style="flex:1; text-align:left;" disabled></div>
+
+                    <div style="font-size:0.78rem; font-weight:700; color:#99f6e4; margin-top:4px;">자유 작성 칸 3개 (엔터로 줄바꿈 가능)</div>
+                    <textarea id="etc-free-1" class="etc-free-textarea" placeholder="자유입력 1 (예: 안건 설명, 계좌번호, 투표 기준 등)"></textarea>
+                    <textarea id="etc-free-2" class="etc-free-textarea" placeholder="자유입력 2 (필요 시 엔터로 줄바꿈)"></textarea>
+                    <textarea id="etc-free-3" class="etc-free-textarea" placeholder="자유입력 3 (필요 시 엔터로 줄바꿈)"></textarea>
                 </div>
             </div>
 
@@ -511,18 +408,9 @@
             <input type="text" id="admin-add-name" placeholder="이름">
             <input type="text" id="admin-add-phone" placeholder="핸드폰번호 (예: 010-0000-0000)">
             <input type="text" id="admin-add-birth" placeholder="생년월일 (예: 68.08.10)">
-            <select id="admin-add-gender">
-                <option value="남">남성</option>
-                <option value="여">여성</option>
-            </select>
+            <select id="admin-add-gender"><option value="남">남성</option><option value="여">여성</option></select>
             <input type="text" id="admin-add-join" placeholder="가입년월 (예: 07년 5월)">
-            <select id="admin-add-size">
-                <option value="90">90호</option>
-                <option value="95" selected>95호</option>
-                <option value="100">100호</option>
-                <option value="105">105호</option>
-                <option value="110">110호</option>
-            </select>
+            <select id="admin-add-size"><option value="90">90호</option><option value="95" selected>95호</option><option value="100">100호</option><option value="105">105호</option><option value="110">110호</option></select>
             <button id="member-add-btn" style="background:#059669; color:white; border:none; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">회원 등록하기</button>
         </div>
 
@@ -565,6 +453,10 @@
             .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
+    function formatMultilineHtml(str) {
+        return escapeHtml(String(str || "").trim()).replace(/\r?\n/g, "<br>");
+    }
+
     function normalizeUrl(rawUrl) {
         if (!rawUrl) return "";
         const trimmed = String(rawUrl).trim();
@@ -586,15 +478,25 @@
         let hp = String(race.homepage || "");
         let hpLabel = String(race.homepageLabel || "");
         let memo = String(race.memo || "");
+        let etcNotes = ["", "", ""];
 
-        const memoMatch = loc.match(/\|\|MEMO:(.*)$/);
-        if (memoMatch) { if (!memo) memo = memoMatch[1].trim(); loc = loc.replace(/\|\|MEMO:.*$/, "").trim(); }
+        const etcMatch = memo.match(/\|\|ETCNOTES:(.*)$/s);
+        if (etcMatch) {
+            try {
+                const parsed = JSON.parse(decodeURIComponent(etcMatch[1]));
+                if (Array.isArray(parsed)) etcNotes = [parsed[0] || "", parsed[1] || "", parsed[2] || ""];
+            } catch (e) {}
+            memo = memo.replace(/\|\|ETCNOTES:.*$/s, "").trim();
+        }
+
+        const memoMatch = loc.match(/\|\|MEMO:(.*)$/s);
+        if (memoMatch) { if (!memo) memo = memoMatch[1].trim(); loc = loc.replace(/\|\|MEMO:.*$/s, "").trim(); }
         const labelMatch = loc.match(/\|\|HPLABEL:(.*)$/);
         if (labelMatch) { if (!hpLabel) hpLabel = labelMatch[1].trim(); loc = loc.replace(/\|\|HPLABEL:.*$/, "").trim(); }
         const hpMatch = loc.match(/\|\|HP:(.*)$/);
         if (hpMatch) { if (!hp) hp = hpMatch[1].trim(); loc = loc.replace(/\|\|HP:.*$/, "").trim(); }
 
-        race.location = loc; race.homepage = hp; race.homepageLabel = hpLabel; race.memo = memo;
+        race.location = loc; race.homepage = hp; race.homepageLabel = hpLabel; race.memo = memo; race.etcNotes = etcNotes;
         return race;
     }
 
@@ -609,10 +511,11 @@
         return packed;
     }
 
-    function getCourseRank(course) {
-        if (!course) return 99;
-        for (let key in courseRank) { if (course.includes(key)) return courseRank[key]; }
-        return 5;
+    function packEtcMemo(memo, etcNotes) {
+        const base = String(memo || "").trim();
+        const cleanNotes = (etcNotes || []).map(v => String(v || "").trim());
+        if (!cleanNotes.some(Boolean)) return base;
+        return `${base}||ETCNOTES:${encodeURIComponent(JSON.stringify(cleanNotes))}`;
     }
 
     function getCourseStyleClass(course) {
@@ -730,10 +633,8 @@
     function compareByClosestDate(a, b) {
         const dateA = extractParsedDate(a.date) || extractParsedDate(a.deadline);
         const dateB = extractParsedDate(b.date) || extractParsedDate(b.deadline);
-        if (dateA && dateB) {
-            const diff = dateA.getTime() - dateB.getTime();
-            if (diff !== 0) return diff;
-        } else if (dateA && !dateB) return -1;
+        if (dateA && dateB) { const diff = dateA.getTime() - dateB.getTime(); if (diff !== 0) return diff; }
+        else if (dateA && !dateB) return -1;
         else if (!dateA && dateB) return 1;
         return String(a.name || "").localeCompare(String(b.name || ""), 'ko');
     }
@@ -763,13 +664,8 @@
         }
     }
 
-    function saveCacheData(data) {
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
-    }
-
-    function loadCacheData() {
-        try { const raw = localStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-    }
+    function saveCacheData(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {} }
+    function loadCacheData() { try { const raw = localStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 
     function setSyncIndicator(text) {
         const el = document.getElementById('sync-status');
@@ -818,12 +714,8 @@
     function switchTab(index) {
         activePaneIndex = index;
         const container = document.getElementById('swipe-container');
-        ['tab-status-btn', 'tab-apply-btn', 'tab-members-btn'].forEach((id, i) => {
-            document.getElementById(id).classList.toggle('active', i === index);
-        });
-        ['pane-status', 'pane-apply', 'pane-members'].forEach((id, i) => {
-            document.getElementById(id).classList.toggle('active-pane', i === index);
-        });
+        ['tab-status-btn', 'tab-apply-btn', 'tab-members-btn'].forEach((id, i) => document.getElementById(id).classList.toggle('active', i === index));
+        ['pane-status', 'pane-apply', 'pane-members'].forEach((id, i) => document.getElementById(id).classList.toggle('active-pane', i === index));
         container.style.transform = `translateX(-${index * 33.3333}%)`;
         if (index === 0) renderStatusTab();
         else if (index === 1) renderMemberList();
@@ -838,16 +730,11 @@
             container.innerHTML = "<div style='font-size:0.85rem; color:#dc2626; font-weight:700; padding:6px;'>⚠️ 등록된 항목이 없습니다. 관리자 설정(⚙️)에서 등록해주세요!</div>";
             return;
         }
-
         container.innerHTML = '';
         const activeRaces = [], endedRaces = [];
         globalRaces.forEach(race => (isDatePassed(race) ? endedRaces : activeRaces).push(race));
 
-        activeRaces.sort((a, b) => {
-            if (a.id === selectedRaceId) return -1;
-            if (b.id === selectedRaceId) return 1;
-            return compareByClosestDate(a, b);
-        });
+        activeRaces.sort((a, b) => (a.id === selectedRaceId ? -1 : b.id === selectedRaceId ? 1 : compareByClosestDate(a, b)));
         endedRaces.sort((a, b) => getRaceSortTimestamp(b) - getRaceSortTimestamp(a));
 
         const hiddenClass = isOtherRacesHidden ? ' hidden-animated' : '';
@@ -857,22 +744,19 @@
         const remainingActive = activeRaces.filter(r => r.id !== selectedRaceId);
         const remainingEnded = endedRaces.filter(r => r.id !== selectedRaceId);
 
-        const othersWrapper = document.createElement('div');
-        othersWrapper.id = 'other-races-wrapper';
-        othersWrapper.className = 'collapsible-section' + hiddenClass;
-        remainingActive.forEach(race => othersWrapper.appendChild(createRaceCardElement(race, false, false)));
-        if (remainingActive.length > 0) container.appendChild(othersWrapper);
+        if (remainingActive.length > 0) {
+            const othersWrapper = document.createElement('div');
+            othersWrapper.id = 'other-races-wrapper';
+            othersWrapper.className = 'collapsible-section' + hiddenClass;
+            remainingActive.forEach(race => othersWrapper.appendChild(createRaceCardElement(race, false, false)));
+            container.appendChild(othersWrapper);
+        }
 
         if (remainingEnded.length > 0) {
             const endedSection = document.createElement('div');
             endedSection.id = 'ended-races-wrapper';
             endedSection.className = 'ended-section-container collapsible-section' + hiddenClass;
-            endedSection.innerHTML = `
-                <div class="ended-section-header" onclick="this.parentElement.classList.toggle('expanded'); setTimeout(updateSwipeWrapperHeight, 50);">
-                    <span>🏁 종료된 목록 (${remainingEnded.length}개)</span>
-                    <div class="ended-toggle-icon" style="transition: transform 0.2s;">▼</div>
-                </div>
-            `;
+            endedSection.innerHTML = `<div class="ended-section-header" onclick="this.parentElement.classList.toggle('expanded'); setTimeout(updateSwipeWrapperHeight, 50);"><span>🏁 종료된 목록 (${remainingEnded.length}개)</span><div class="ended-toggle-icon" style="transition: transform 0.2s;">▼</div></div>`;
             const bodyDiv = document.createElement('div');
             bodyDiv.className = 'ended-section-body';
             remainingEnded.forEach(race => bodyDiv.appendChild(createRaceCardElement(race, true, false)));
@@ -902,10 +786,7 @@
         else if (deadlineClosed) { badgeText = "접수마감"; badgeClass = "closed-badge"; }
         else if (race.status === "추가접수중") { badgeText = "추가접수중"; badgeClass = "extra-badge"; }
 
-        const typeBadge = isEtc
-            ? `<span class="badge-type-etc">📝 기타</span>`
-            : (isEvent ? `<span class="badge-type-event">🎉 행사</span>` : `<span class="badge-type-race">🏃‍♂️ 대회</span>`);
-
+        const typeBadge = isEtc ? `<span class="badge-type-etc">📝 기타</span>` : (isEvent ? `<span class="badge-type-event">🎉 행사</span>` : `<span class="badge-type-race">🏃‍♂️ 대회</span>`);
         const ddayText = (!isEnded && !isEtc) ? calculateDDay(race.date) : "";
         const ddayBadgeHtml = ddayText ? `<span class="dday-badge ${ddayText === 'D-Day' ? 'd-day' : ''}">${ddayText}</span>` : "";
 
@@ -914,54 +795,27 @@
 
         const safeHomepage = normalizeUrl(race.homepage);
         const homepageHtml = safeHomepage
-            ? `<div style="margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <span>• ${escapeHtml(getHomepageLabel(race))}:</span>
-                <a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="homepage-link-btn" onclick="event.stopPropagation();">🔗 바로가기</a>
-               </div>`
+            ? `<div style="margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"><span>• ${escapeHtml(getHomepageLabel(race))}:</span><a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="homepage-link-btn" onclick="event.stopPropagation();">🔗 바로가기</a></div>`
             : "";
 
-        const memoHtml = String(race.memo || "").trim() ? `<div>• 안내: ${escapeHtml(race.memo.trim())}</div>` : "";
+        const memoHtml = String(race.memo || "").trim() ? `<div>• 안내: ${formatMultilineHtml(race.memo)}</div>` : "";
+        const etcNotesHtml = (race.etcNotes || []).filter(Boolean).map((n, i) => `
+            <div style="background:rgba(255,255,255,0.75); border:1px solid #99f6e4; border-radius:6px; padding:6px 8px; margin-top:3px; font-size:0.82rem; color:#0f172a;">
+                <div style="font-size:0.72rem; color:#0f766e; font-weight:800; margin-bottom:2px;">메모 ${i + 1}</div>
+                <div>${formatMultilineHtml(n)}</div>
+            </div>
+        `).join('');
 
-        let bodyDetailHtml = "";
-        if (isEtc) {
-            bodyDetailHtml = `
-                <div>• 마감일: ${deadlineDisplay}</div>
-                ${homepageHtml}
-                ${memoHtml}
-            `;
-        } else {
-            let coursesHtml = '';
-            parseCourses(race.courses).forEach(c => {
-                coursesHtml += `<div style="font-size: 0.82rem; font-weight: 700; margin-top: 2px;">- ${escapeHtml(c)}</div>`;
-            });
-            bodyDetailHtml = `
-                <div>• 일자: ${escapeHtml(race.date)}</div>
-                <div>• 장소: ${escapeHtml(race.location || '장소 미정')}</div>
-                <div style="margin-top: 1px;">
-                    <div>• 항목 및 참가비</div>
-                    <div style="padding-left: 12px; margin-top: 1px;">${coursesHtml || '<div>- 참석</div>'}</div>
-                </div>
-                <div style="margin-top: 1px;">• 마감일: ${deadlineDisplay}</div>
-                ${homepageHtml}
-                ${memoHtml}
-            `;
-        }
+        let bodyDetailHtml = isEtc
+            ? `<div>• 마감일: ${deadlineDisplay}</div>${homepageHtml}${memoHtml}${etcNotesHtml}`
+            : `<div>• 일자: ${escapeHtml(race.date)}</div><div>• 장소: ${escapeHtml(race.location || '장소 미정')}</div><div style="margin-top: 1px;"><div>• 항목 및 참가비</div><div style="padding-left: 12px; margin-top: 1px;">${parseCourses(race.courses).map(c => `<div style="font-size: 0.82rem; font-weight: 700; margin-top: 2px;">- ${escapeHtml(c)}</div>`).join('') || '<div>- 참석</div>'}</div></div><div style="margin-top: 1px;">• 마감일: ${deadlineDisplay}</div>${homepageHtml}${memoHtml}`;
 
         card.innerHTML = `
             <div class="race-card-header">
-                <div class="race-card-title-area">
-                    <span class="status-badge ${badgeClass}">${badgeText}</span>
-                    ${typeBadge}
-                    ${ddayBadgeHtml}
-                    <span>${escapeHtml(race.name)}</span>
-                </div>
+                <div class="race-card-title-area"><span class="status-badge ${badgeClass}">${badgeText}</span>${typeBadge}${ddayBadgeHtml}<span>${escapeHtml(race.name)}</span></div>
                 <div class="race-toggle-icon" style="transform: ${isSelected ? 'rotate(180deg)' : 'rotate(0deg)'};">▼</div>
             </div>
-            <div class="race-card-body">
-                <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 700;">
-                    ${bodyDetailHtml}
-                </div>
-            </div>
+            <div class="race-card-body"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 700;">${bodyDetailHtml}</div></div>
         `;
 
         card.onclick = function(e) {
@@ -986,17 +840,11 @@
         const wrapper = document.getElementById('member-list-wrapper');
         if (!wrapper) return;
         wrapper.innerHTML = '';
-        if (globalRaces.length === 0 || !selectedRaceId) {
-            wrapper.innerHTML = "<div style='text-align:center; padding:30px; color:#94a3b8; font-weight:700;'>관리자 모드에서 항목을 먼저 등록해주세요.</div>";
-            return;
-        }
         const currentRace = globalRaces.find(r => r.id === selectedRaceId);
-        if (!currentRace) return;
+        if (!currentRace) { wrapper.innerHTML = "<div style='text-align:center; padding:30px; color:#94a3b8; font-weight:700;'>항목을 먼저 등록해주세요.</div>"; return; }
 
         const ended = isRaceEnded(currentRace);
-        if (ended) {
-            wrapper.innerHTML = `<div style='text-align:center; padding:12px; color:#dc2626; font-weight:700; background:#fef2f2; border-radius:6px; margin-bottom:8px; font-size:0.82rem;'>🔒 접수/참여가 마감된 항목입니다.</div>`;
-        }
+        if (ended) wrapper.innerHTML = `<div style='text-align:center; padding:12px; color:#dc2626; font-weight:700; background:#fef2f2; border-radius:6px; margin-bottom:8px; font-size:0.82rem;'>🔒 접수/참여가 마감된 항목입니다.</div>`;
 
         const raceApps = globalApplications[selectedRaceId] || {};
         const availableCoursesWithPrice = parseCourses(currentRace.courses);
@@ -1014,9 +862,7 @@
             if (appliedCourseRaw) {
                 const cleanCourse = appliedCourseRaw.replace(/\s*\(.*?\)/g, "").trim();
                 (courseGroups[cleanCourse] || courseGroups[availableCourses[0]] || []).push({ member, matchesKeyword });
-            } else {
-                unappliedMembers.push({ member, matchesKeyword });
-            }
+            } else unappliedMembers.push({ member, matchesKeyword });
         });
 
         let htmlContent = "";
@@ -1024,34 +870,13 @@
             const items = keyword ? (courseGroups[courseName] || []).filter(i => i.matchesKeyword) : (courseGroups[courseName] || []);
             if (items.length === 0 && keyword) return;
             const badgeStyle = getCourseStyleClass(courseName);
-
-            htmlContent += `
-                <div style="margin-bottom: 12px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px;">
-                    <div style="font-weight: 800; font-size: 0.9rem; color: var(--primary); margin-bottom: 6px; display: flex; justify-content: space-between; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px;">
-                        <span class="${badgeStyle}">• ${escapeHtml(courseName)}</span>
-                        <span style="font-size: 0.75rem; background: #e2e8f0; color: #334155; padding: 1px 6px; border-radius: 4px;">${items.length}명</span>
-                    </div>
-            `;
-            if (items.length === 0) {
-                htmlContent += `<div style="text-align:center; padding:8px; color:#94a3b8; font-size:0.8rem;">참여자가 없습니다.</div>`;
-            } else {
+            htmlContent += `<div style="margin-bottom: 12px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px;"><div style="font-weight: 800; font-size: 0.9rem; color: var(--primary); margin-bottom: 6px; display: flex; justify-content: space-between; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px;"><span class="${badgeStyle}">• ${escapeHtml(courseName)}</span><span style="font-size: 0.75rem; background: #e2e8f0; color: #334155; padding: 1px 6px; border-radius: 4px;">${items.length}명</span></div>`;
+            if (items.length === 0) htmlContent += `<div style="text-align:center; padding:8px; color:#94a3b8; font-size:0.8rem;">참여자가 없습니다.</div>`;
+            else {
                 items.sort((a, b) => a.member.name.localeCompare(b.member.name, 'ko')).forEach((item, idx) => {
                     const m = item.member;
-                    const displayApplied = raceApps[m.name].replace(/\s*\(.*?원\)/g, "").trim();
-                    const statusText = `${displayApplied} 선택`;
-                    htmlContent += `
-                        <div class="member-card">
-                            <div class="member-info">
-                                <div class="member-name-area"><span style="color:#64748b;">${idx + 1}.</span> <strong>${escapeHtml(m.name)}</strong></div>
-                                <span class="applied-badge ${badgeStyle}">${escapeHtml(statusText)}</span>
-                            </div>
-                            <div class="btn-group">
-                                ${!ended
-                                    ? `<button class="selected-course ${badgeStyle}">${escapeHtml(statusText)}</button><button class="btn-cancel" onclick="confirmAndCancel('${escapeHtml(m.name)}')">취소</button>`
-                                    : `<button class="selected-course ${badgeStyle}" style="flex:2 !important;">${escapeHtml(statusText)} (마감)</button>`}
-                            </div>
-                        </div>
-                    `;
+                    const statusText = `${raceApps[m.name].replace(/\s*\(.*?원\)/g, "").trim()} 선택`;
+                    htmlContent += `<div class="member-card"><div class="member-info"><div class="member-name-area"><span style="color:#64748b;">${idx + 1}.</span> <strong>${escapeHtml(m.name)}</strong></div><span class="applied-badge ${badgeStyle}">${escapeHtml(statusText)}</span></div><div class="btn-group">${!ended ? `<button class="selected-course ${badgeStyle}">${escapeHtml(statusText)}</button><button class="btn-cancel" onclick="confirmAndCancel('${escapeHtml(m.name)}')">취소</button>` : `<button class="selected-course ${badgeStyle}" style="flex:2 !important;">${escapeHtml(statusText)} (마감)</button>`}</div></div>`;
                 });
             }
             htmlContent += `</div>`;
@@ -1060,21 +885,13 @@
         const filteredUnapplied = keyword ? unappliedMembers.filter(i => i.matchesKeyword) : unappliedMembers;
         if (filteredUnapplied.length > 0) {
             filteredUnapplied.sort((a, b) => a.member.name.localeCompare(b.member.name, 'ko'));
-            htmlContent += `<div style="margin-top: 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px;">
-                <div style="font-weight: 800; font-size: 0.9rem; color: #475569; margin-bottom: 6px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px;">• 미참여 회원 (${filteredUnapplied.length}명)</div>`;
+            htmlContent += `<div style="margin-top: 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px;"><div style="font-weight: 800; font-size: 0.9rem; color: #475569; margin-bottom: 6px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px;">• 미참여 회원 (${filteredUnapplied.length}명)</div>`;
             filteredUnapplied.forEach((item, idx) => {
                 const m = item.member;
-                let btns = `<div class="btn-group">`;
-                if (!ended) {
-                    availableCoursesWithPrice.forEach(c => {
-                        const label = c.replace(/\s*\(.*?원\)/g, "").trim();
-                        btns += `<button class="course-btn-style" onclick="confirmAndApply('${escapeHtml(m.name)}', '${escapeHtml(c)}')">${escapeHtml(label)}</button>`;
-                    });
-                } else {
-                    btns += `<button style="background:#f1f5f9; color:#dc2626;" disabled>마감됨</button>`;
-                }
-                btns += `</div>`;
-                htmlContent += `<div class="member-card"><div class="member-info"><div class="member-name-area"><span style="color:#94a3b8;">${idx + 1}.</span> <strong>${escapeHtml(m.name)}</strong></div><span style="font-size:0.68rem; background:#f1f5f9; color:#64748b; padding:1px 4px; border-radius:4px;">미선택</span></div>${btns}</div>`;
+                const btns = !ended
+                    ? availableCoursesWithPrice.map(c => `<button class="course-btn-style" onclick="confirmAndApply('${escapeHtml(m.name)}', '${escapeHtml(c)}')">${escapeHtml(c.replace(/\s*\(.*?원\)/g, "").trim())}</button>`).join('')
+                    : `<button style="background:#f1f5f9; color:#dc2626;" disabled>마감됨</button>`;
+                htmlContent += `<div class="member-card"><div class="member-info"><div class="member-name-area"><span style="color:#94a3b8;">${idx + 1}.</span> <strong>${escapeHtml(m.name)}</strong></div><span style="font-size:0.68rem; background:#f1f5f9; color:#64748b; padding:1px 4px; border-radius:4px;">미선택</span></div><div class="btn-group">${btns}</div></div>`;
             });
             htmlContent += `</div>`;
         }
@@ -1085,18 +902,13 @@
     function confirmAndApply(memberName, courseWithPrice) {
         const currentRace = globalRaces.find(r => r.id === selectedRaceId);
         if (!currentRace || isRaceEnded(currentRace)) return;
-        const cleanCourse = courseWithPrice.replace(/\s*\(.*?원\)/g, "").trim();
-        if (confirm(`[${currentRace.name}]\n\n${memberName}님을 [${cleanCourse}] 항목으로 등록하시겠습니까?`)) {
-            handleApply(memberName, courseWithPrice);
-        }
+        if (confirm(`[${currentRace.name}]\n\n${memberName}님을 [${courseWithPrice.replace(/\s*\(.*?원\)/g, "").trim()}] 항목으로 등록하시겠습니까?`)) handleApply(memberName, courseWithPrice);
     }
 
     function confirmAndCancel(memberName) {
         const currentRace = globalRaces.find(r => r.id === selectedRaceId);
         if (!currentRace || isRaceEnded(currentRace)) return;
-        if (confirm(`[${currentRace.name}]\n\n${memberName}님의 선택을 취소하시겠습니까?`)) {
-            handleCancel(memberName);
-        }
+        if (confirm(`[${currentRace.name}]\n\n${memberName}님의 선택을 취소하시겠습니까?`)) handleCancel(memberName);
     }
 
     async function handleApply(memberName, course) {
@@ -1121,10 +933,7 @@
         summaryBox.innerHTML = ''; detailList.innerHTML = '';
 
         const currentRace = globalRaces.find(r => r.id === selectedRaceId);
-        if (!currentRace) {
-            summaryBox.innerHTML = "<div style='text-align:center; padding:30px; color:#94a3b8; font-weight:700;'>등록된 항목이 없습니다.</div>";
-            return;
-        }
+        if (!currentRace) { summaryBox.innerHTML = "<div style='text-align:center; padding:30px; color:#94a3b8; font-weight:700;'>등록된 항목이 없습니다.</div>"; return; }
 
         const raceApps = globalApplications[selectedRaceId] || {};
         const totalCount = Object.keys(raceApps).length;
@@ -1148,53 +957,22 @@
         const formattedDate = !isEtc ? formatKoreanYearMonthDay(currentRace.date) : "";
         const dateSubtitleHtml = formattedDate ? `<div style="font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px;">📅 ${escapeHtml(formattedDate)}</div>` : "";
 
-        summaryBox.innerHTML = `
-            <div style="padding: 2px 8px; text-align: center;">
-                <div style="font-weight: 800; font-size: 1.0rem; color: var(--primary); margin-bottom: 2px;">[${escapeHtml(currentRace.name)}]</div>
-                ${dateSubtitleHtml}
-                <div style="font-size: 0.92rem; font-weight: 700; color: #1e293b; margin-bottom: 3px;">
-                    총신청인원 <strong style="color: var(--accent); font-size: 1.1rem;">${totalCount}</strong>명
-                </div>
-                <div style="font-size: 0.8rem; font-weight: 700; color: #334155;">${escapeHtml(courseSummaryStr)}</div>
-            </div>
-        `;
+        summaryBox.innerHTML = `<div style="padding: 2px 8px; text-align: center;"><div style="font-weight: 800; font-size: 1.0rem; color: var(--primary); margin-bottom: 2px;">[${escapeHtml(currentRace.name)}]</div>${dateSubtitleHtml}<div style="font-size: 0.92rem; font-weight: 700; color: #1e293b; margin-bottom: 3px;">총신청인원 <strong style="color: var(--accent); font-size: 1.1rem;">${totalCount}</strong>명</div><div style="font-size: 0.8rem; font-weight: 700; color: #334155;">${escapeHtml(courseSummaryStr)}</div></div>`;
 
-        // 활성 항목이 1개면 카드 1개가 전체 너비를 쓰고, 내부 신청자 명단을 2열(한 줄에 2명씩)로 채움
         const isSingleCourse = activeCourses.length === 1;
-        const outerGridStyle = isSingleCourse
-            ? "grid-template-columns: 1fr;"
-            : "grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));";
+        const outerGridStyle = isSingleCourse ? "grid-template-columns: 1fr;" : "grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));";
 
-        let detailHtml = `<div style="font-weight:800; font-size:0.9rem; margin-top:4px; margin-bottom:4px; color:var(--primary);">항목별 신청 현황</div>`;
-        detailHtml += `<div style="display:grid; ${outerGridStyle} gap:6px;">`;
+        let detailHtml = `<div style="font-weight:800; font-size:0.9rem; margin-top:4px; margin-bottom:4px; color:var(--primary);">항목별 신청 현황</div><div style="display:grid; ${outerGridStyle} gap:6px;">`;
 
         activeCourses.forEach(courseName => {
             const membersInCourse = (courseGroups[courseName] || []).sort((a, b) => a.localeCompare(b, 'ko'));
             if (membersInCourse.length === 0 && keyword) return;
             const badgeStyle = getCourseStyleClass(courseName);
 
-            const membersTagsHtml = membersInCourse.map((mName, idx) => `
-                <div style="display:flex; align-items:center; background:#ffffff; border:1px solid #cbd5e1; padding:4px 6px; border-radius:4px; font-size:0.78rem; font-weight:800; color:var(--text-main); min-width:0;">
-                    <span style="color:#64748b; min-width:20px; flex-shrink:0;">${idx + 1}.</span>
-                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(mName)}</span>
-                </div>
-            `).join('');
+            const membersTagsHtml = membersInCourse.map((mName, idx) => `<div style="display:flex; align-items:center; background:#ffffff; border:1px solid #cbd5e1; padding:4px 6px; border-radius:4px; font-size:0.78rem; font-weight:800; color:var(--text-main); min-width:0;"><span style="color:#64748b; min-width:20px; flex-shrink:0;">${idx + 1}.</span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(mName)}</span></div>`).join('');
+            const memberContainerStyle = isSingleCourse ? "display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:4px;" : "display:flex; flex-direction:column; gap:2px;";
 
-            const memberContainerStyle = isSingleCourse
-                ? "display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:4px;"
-                : "display:flex; flex-direction:column; gap:2px;";
-
-            detailHtml += `
-                <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:4px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #e2e8f0; padding-bottom:3px;">
-                        <span style="font-weight:800; font-size:0.82rem;" class="${badgeStyle}">• ${escapeHtml(courseName)}</span>
-                        <span style="font-size:0.7rem; font-weight:800; background:#e2e8f0; color:#334155; padding:1px 5px; border-radius:3px;">${membersInCourse.length}명</span>
-                    </div>
-                    <div class="status-members-scroll" style="${memberContainerStyle}">
-                        ${membersTagsHtml || '<div style="grid-column:1 / -1; font-size:0.75rem; color:#94a3b8; text-align:center; padding:8px;">내역 없음</div>'}
-                    </div>
-                </div>
-            `;
+            detailHtml += `<div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:4px;"><div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #e2e8f0; padding-bottom:3px;"><span style="font-weight:800; font-size:0.82rem;" class="${badgeStyle}">• ${escapeHtml(courseName)}</span><span style="font-size:0.7rem; font-weight:800; background:#e2e8f0; color:#334155; padding:1px 5px; border-radius:3px;">${membersInCourse.length}명</span></div><div class="status-members-scroll" style="${memberContainerStyle}">${membersTagsHtml || '<div style="grid-column:1 / -1; font-size:0.75rem; color:#94a3b8; text-align:center; padding:8px;">내역 없음</div>'}</div></div>`;
         });
 
         detailHtml += `</div>`;
@@ -1206,10 +984,8 @@
         const summaryBox = document.getElementById('member-stats-summary');
         const listWrapper = document.getElementById('all-member-list-wrapper');
         if (!summaryBox || !listWrapper) return;
-
         let maleCount = 0, femaleCount = 0, totalAgeSum = 0, validAgeCount = 0;
         const ageGroupCounts = { "30대": 0, "40대": 0, "50대": 0, "60대": 0, "70대 이상": 0, "기타/미지정": 0 };
-
         globalMembers.forEach(m => {
             if (m.gender === "남") maleCount++; else if (m.gender === "여") femaleCount++;
             const age = calculateAge(m);
@@ -1217,50 +993,17 @@
             const group = calculateAgeGroup(m);
             ageGroupCounts[group] = (ageGroupCounts[group] || 0) + 1;
         });
-
         const avgAge = validAgeCount > 0 ? (totalAgeSum / validAgeCount).toFixed(1) : "0.0";
         const now = new Date();
-        const ageGridHtml = ["30대", "40대", "50대", "60대", "70대 이상", "기타/미지정"].map(ag => `
-            <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:5px 4px; text-align:center;">
-                <div style="font-size:0.71rem; font-weight:700; color:var(--text-sub);">${ag}</div>
-                <div style="font-size:0.9rem; font-weight:800; color:${ag === '기타/미지정' && ageGroupCounts[ag] > 0 ? 'var(--danger)' : 'var(--primary)'};">${ageGroupCounts[ag]}명</div>
-            </div>
-        `).join('');
-
-        summaryBox.innerHTML = `
-            <div style="display:flex; flex-direction:column; gap:6px;">
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
-                    <div style="background:#ffffff; border:1.5px solid var(--border); padding:8px; text-align:center; border-radius:8px;">
-                        <div style="font-size:0.78rem; color:var(--text-sub); font-weight:800;">총 회원수</div>
-                        <div style="font-size:1.15rem; color:var(--accent); font-weight:800;">${globalMembers.length}명</div>
-                    </div>
-                    <div style="background:#ffffff; border:1.5px solid var(--border); padding:8px; text-align:center; border-radius:8px;">
-                        <div style="font-size:0.78rem; color:var(--text-sub); font-weight:800;">성별 분포</div>
-                        <div style="font-size:0.98rem; color:var(--primary); font-weight:800;">남 ${maleCount} / 여 ${femaleCount}</div>
-                    </div>
-                </div>
-                <div style="background:#ffffff; border:1.5px solid var(--border); border-radius:8px; padding:8px; text-align:center;">
-                    <div style="font-size:0.8rem; font-weight:800; color:var(--primary);">연대별 인원 분포</div>
-                    <div style="font-size:0.7rem; font-weight:700; color:var(--accent); margin-bottom:4px;">(${now.getFullYear()}년 ${now.getMonth() + 1}월 기준 만 나이)</div>
-                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:4px;">${ageGridHtml}</div>
-                    <div style="border-top:1.5px solid #e2e8f0; padding-top:4px; margin-top:4px; font-size:0.82rem; font-weight:800;">전체 평균: <span style="color:var(--accent);">만 ${avgAge}세</span></div>
-                </div>
-            </div>
-        `;
+        const ageGridHtml = ["30대", "40대", "50대", "60대", "70대 이상", "기타/미지정"].map(ag => `<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:5px 4px; text-align:center;"><div style="font-size:0.71rem; font-weight:700; color:var(--text-sub);">${ag}</div><div style="font-size:0.9rem; font-weight:800; color:${ag === '기타/미지정' && ageGroupCounts[ag] > 0 ? 'var(--danger)' : 'var(--primary)'};">${ageGroupCounts[ag]}명</div></div>`).join('');
+        summaryBox.innerHTML = `<div style="display:flex; flex-direction:column; gap:6px;"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;"><div style="background:#ffffff; border:1.5px solid var(--border); padding:8px; text-align:center; border-radius:8px;"><div style="font-size:0.78rem; color:var(--text-sub); font-weight:800;">총 회원수</div><div style="font-size:1.15rem; color:var(--accent); font-weight:800;">${globalMembers.length}명</div></div><div style="background:#ffffff; border:1.5px solid var(--border); padding:8px; text-align:center; border-radius:8px;"><div style="font-size:0.78rem; color:var(--text-sub); font-weight:800;">성별 분포</div><div style="font-size:0.98rem; color:var(--primary); font-weight:800;">남 ${maleCount} / 여 ${femaleCount}</div></div></div><div style="background:#ffffff; border:1.5px solid var(--border); border-radius:8px; padding:8px; text-align:center;"><div style="font-size:0.8rem; font-weight:800; color:var(--primary);">연대별 인원 분포</div><div style="font-size:0.7rem; font-weight:700; color:var(--accent); margin-bottom:4px;">(${now.getFullYear()}년 ${now.getMonth() + 1}월 기준 만 나이)</div><div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:4px;">${ageGridHtml}</div><div style="border-top:1.5px solid #e2e8f0; padding-top:4px; margin-top:4px; font-size:0.82rem; font-weight:800;">전체 평균: <span style="color:var(--accent);">만 ${avgAge}세</span></div></div></div>`;
 
         const keyword = (document.getElementById('members-search-input')?.value || "").trim().toLowerCase();
         const filtered = globalMembers.filter(m => String(m.name || "").toLowerCase().includes(keyword));
-        listWrapper.innerHTML = `<div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">회원 명부 (${filtered.length}명)</div>` +
-            filtered.map((m, idx) => {
-                const age = calculateAge(m);
-                return `<div style="background:#ffffff; padding:6px 8px; border-radius:6px; margin-bottom:4px; border:1.5px solid #cbd5e1;">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <div><span style="color:#64748b;">${idx + 1}.</span> <strong>${escapeHtml(m.name)}</strong> ${age !== null ? `<span style="font-size:0.7rem; color:#1d4ed8;">만 ${age}세</span>` : ''}</div>
-                        <span style="font-weight:800; color:var(--accent); font-size:0.7rem;">👕 ${escapeHtml(m.size)}호</span>
-                    </div>
-                    <div style="font-size:0.72rem; color:#475569; padding-left:20px;">생일: ${escapeHtml(m.birth)} · 성별: ${escapeHtml(m.gender)} · 연락처: ${escapeHtml(m.phone)}</div>
-                </div>`;
-            }).join('');
+        listWrapper.innerHTML = `<div style="font-weight:800; font-size:0.9rem; margin-bottom:4px;">회원 명부 (${filtered.length}명)</div>` + filtered.map((m, idx) => {
+            const age = calculateAge(m);
+            return `<div style="background:#ffffff; padding:6px 8px; border-radius:6px; margin-bottom:4px; border:1.5px solid #cbd5e1;"><div style="display:flex; justify-content:space-between; align-items:center;"><div><span style="color:#64748b;">${idx + 1}.</span> <strong>${escapeHtml(m.name)}</strong> ${age !== null ? `<span style="font-size:0.7rem; color:#1d4ed8;">만 ${age}세</span>` : ''}</div><span style="font-weight:800; color:var(--accent); font-size:0.7rem;">👕 ${escapeHtml(m.size)}호</span></div><div style="font-size:0.72rem; color:#475569; padding-left:20px;">생일: ${escapeHtml(m.birth)} · 성별: ${escapeHtml(m.gender)} · 연락처: ${escapeHtml(m.phone)}</div></div>`;
+        }).join('');
         updateSwipeWrapperHeight();
     }
 
@@ -1271,9 +1014,7 @@
         const list = globalMembers.filter(m => raceApps[m.name]);
         if (list.length === 0) return alert("데이터가 없습니다.");
         let csv = "\uFEFF번호,선택항목,이름,핸드폰번호,성별,옷사이즈,명칭\n";
-        list.forEach((m, idx) => {
-            csv += `${idx + 1},${raceApps[m.name].replace(/\s*\(.*?원\)/g, "").trim()},${m.name},${m.phone},${m.gender},${m.size},${currentRace.name}\n`;
-        });
+        list.forEach((m, idx) => csv += `${idx + 1},${raceApps[m.name].replace(/\s*\(.*?원\)/g, "").trim()},${m.name},${m.phone},${m.gender},${m.size},${currentRace.name}\n`);
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
@@ -1286,90 +1027,51 @@
         if (!panel) return;
         if (panel.classList.contains('hidden')) {
             const pwd = prompt("관리자 비밀번호를 입력하세요:");
-            if (pwd === adminPassword) {
-                panel.classList.remove('hidden');
-                renderAdminRaceList(); renderAdminMemberList();
-                panel.scrollIntoView({ behavior: 'smooth' });
-            } else if (pwd !== null) alert("비밀번호가 틀렸습니다!");
-        } else {
-            panel.classList.add('hidden');
-        }
+            if (pwd === adminPassword) { panel.classList.remove('hidden'); renderAdminRaceList(); renderAdminMemberList(); panel.scrollIntoView({ behavior: 'smooth' }); }
+            else if (pwd !== null) alert("비밀번호가 틀렸습니다!");
+        } else panel.classList.add('hidden');
         updateSwipeWrapperHeight();
     }
 
     function toggleItemTypeFields(autoSetLinkDefault = false) {
         const itemType = document.getElementById('new-item-type').value;
-        const raceWrapper = document.getElementById('race-course-setting-wrapper');
-        const eventWrapper = document.getElementById('event-option-setting-wrapper');
-        const etcWrapper = document.getElementById('etc-option-setting-wrapper');
-        const locInput = document.getElementById('new-race-location');
-        const dateInput = document.getElementById('new-race-date');
-
-        raceWrapper.classList.toggle('hidden', itemType !== 'race');
-        eventWrapper.classList.toggle('hidden', itemType !== 'event');
-        etcWrapper.classList.toggle('hidden', itemType !== 'etc');
-
-        locInput.classList.toggle('hidden', itemType === 'etc');
-        dateInput.classList.toggle('hidden', itemType === 'etc');
-
+        document.getElementById('race-course-setting-wrapper').classList.toggle('hidden', itemType !== 'race');
+        document.getElementById('event-option-setting-wrapper').classList.toggle('hidden', itemType !== 'event');
+        document.getElementById('etc-option-setting-wrapper').classList.toggle('hidden', itemType !== 'etc');
+        document.getElementById('new-race-location').classList.toggle('hidden', itemType === 'etc');
+        document.getElementById('new-race-date').classList.toggle('hidden', itemType === 'etc');
         if (autoSetLinkDefault) {
             const linkTypeSelect = document.getElementById('new-race-link-type');
-            if (linkTypeSelect) {
-                linkTypeSelect.value = itemType === 'event' ? '행사지 약도' : (itemType === 'etc' ? '참고 링크' : '대회홈페이지');
-                handleLinkTypeChange();
-            }
+            if (linkTypeSelect) { linkTypeSelect.value = itemType === 'event' ? '행사지 약도' : (itemType === 'etc' ? '참고 링크' : '대회홈페이지'); handleLinkTypeChange(); }
         }
     }
 
     function handleLinkTypeChange() {
         const linkTypeSelect = document.getElementById('new-race-link-type');
-        const customInput = document.getElementById('new-race-link-custom');
-        customInput.classList.toggle('hidden', linkTypeSelect.value !== '직접입력');
+        document.getElementById('new-race-link-custom').classList.toggle('hidden', linkTypeSelect.value !== '직접입력');
     }
 
     function getSelectedLinkLabel(itemType) {
         const sel = document.getElementById('new-race-link-type').value;
-        if (sel === '직접입력') return document.getElementById('new-race-link-custom').value.trim() || '참고 링크';
-        return sel;
+        return sel === '직접입력' ? (document.getElementById('new-race-link-custom').value.trim() || '참고 링크') : sel;
     }
 
     function renderAdminRaceList() {
         const listDiv = document.getElementById('admin-race-list');
         if (!listDiv) return;
         listDiv.innerHTML = '';
-        if (globalRaces.length === 0) {
-            listDiv.innerHTML = "<div style='font-size:0.82rem; color:#94a3b8;'>등록된 항목이 없습니다.</div>";
-            return;
-        }
-
+        if (globalRaces.length === 0) { listDiv.innerHTML = "<div style='font-size:0.82rem; color:#94a3b8;'>등록된 항목이 없습니다.</div>"; return; }
         const sortedRaces = [...globalRaces].sort((a, b) => getRaceSortTimestamp(b) - getRaceSortTimestamp(a));
-
         sortedRaces.forEach(race => {
             const itemType = race.itemType || 'race';
             const typeLabel = itemType === 'etc' ? '[기타]' : (itemType === 'event' ? '[행사]' : '[대회]');
             const isForceClosed = race.status === "강제마감";
-            const metaLine = itemType === 'etc'
-                ? `마감: ${escapeHtml(race.deadline || '미정')} / 항목: ${escapeHtml(race.courses)}`
-                : `${escapeHtml(race.date)} / 마감: ${escapeHtml(race.deadline)} / ${escapeHtml(race.courses)}`;
-
+            const metaLine = itemType === 'etc' ? `마감: ${escapeHtml(race.deadline || '미정')} / 항목: ${escapeHtml(race.courses)}` : `${escapeHtml(race.date)} / 마감: ${escapeHtml(race.deadline)} / ${escapeHtml(race.courses)}`;
             const row = document.createElement('div');
             row.className = 'race-admin-row';
-            row.innerHTML = `
-                <div style="font-size:0.83rem; padding-right:8px;">
-                    <strong>${typeLabel} ${escapeHtml(race.name)}</strong> <span style="font-size:0.7rem; color:#38bdf8;">[${escapeHtml(race.status || '자동')}]</span><br>
-                    <span style="font-size:0.71rem; color:#cbd5e1;">${metaLine}</span>
-                </div>
-                <div style="display:flex; gap:4px; flex-direction:column; align-items:flex-end; flex-shrink:0;">
-                    <div style="display:flex; gap:4px;">
-                        <button class="race-edit-btn" data-id="${race.id}" style="background:#2563eb; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:700;">수정</button>
-                        <button class="race-del-btn" data-id="${race.id}" style="background:#475569; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:700;">삭제</button>
-                    </div>
-                    <button class="race-force-close-btn" data-id="${race.id}" style="background:${isForceClosed ? '#059669' : '#dc2626'}; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:700;">${isForceClosed ? '🟢 재개' : '🔴 마감'}</button>
-                </div>
-            `;
+            row.innerHTML = `<div style="font-size:0.83rem; padding-right:8px;"><strong>${typeLabel} ${escapeHtml(race.name)}</strong> <span style="font-size:0.7rem; color:#38bdf8;">[${escapeHtml(race.status || '자동')}]</span><br><span style="font-size:0.71rem; color:#cbd5e1;">${metaLine}</span></div><div style="display:flex; gap:4px; flex-direction:column; align-items:flex-end; flex-shrink:0;"><div style="display:flex; gap:4px;"><button class="race-edit-btn" data-id="${race.id}" style="background:#2563eb; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:700;">수정</button><button class="race-del-btn" data-id="${race.id}" style="background:#475569; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:700;">삭제</button></div><button class="race-force-close-btn" data-id="${race.id}" style="background:${isForceClosed ? '#059669' : '#dc2626'}; color:white; border:none; padding:4px 7px; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:700;">${isForceClosed ? '🟢 재개' : '🔴 마감'}</button></div>`;
             listDiv.appendChild(row);
         });
-
         listDiv.querySelectorAll('.race-edit-btn').forEach(btn => btn.onclick = () => editRace(btn.getAttribute('data-id')));
         listDiv.querySelectorAll('.race-del-btn').forEach(btn => btn.onclick = () => removeRace(btn.getAttribute('data-id')));
         listDiv.querySelectorAll('.race-force-close-btn').forEach(btn => btn.onclick = () => toggleForceCloseRace(btn.getAttribute('data-id')));
@@ -1381,7 +1083,7 @@
         race.status = race.status === "강제마감" ? "진행중" : "강제마감";
         saveCacheData({ members: globalMembers, races: globalRaces, applications: globalApplications, adminPassword });
         refreshUI();
-        const packedLocation = packLocationWithExtra(race.location, race.homepage, race.homepageLabel, race.memo);
+        const packedLocation = packLocationWithExtra(race.location, race.homepage, race.homepageLabel, packEtcMemo(race.memo, race.etcNotes));
         fetch(`${API_URL}?action=saveRace&raceId=${encodeURIComponent(race.id)}&itemType=${encodeURIComponent(race.itemType || 'race')}&raceName=${encodeURIComponent(race.name)}&location=${encodeURIComponent(packedLocation)}&date=${encodeURIComponent(race.date || '')}&deadline=${encodeURIComponent(race.deadline || '')}&courses=${encodeURIComponent(race.courses || '')}&status=${encodeURIComponent(race.status)}`).catch(() => {});
     }
 
@@ -1399,6 +1101,9 @@
         document.getElementById('new-race-homepage').value = race.homepage || '';
         document.getElementById('new-race-memo').value = race.memo || '';
         document.getElementById('new-race-status').value = race.status || '자동(날짜기준)';
+
+        const notes = race.etcNotes || ['', '', ''];
+        ['etc-free-1', 'etc-free-2', 'etc-free-3'].forEach((id, i) => { document.getElementById(id).value = notes[i] || ''; });
 
         if (itemType === 'etc') {
             const parts = parseCourses(race.courses || '');
@@ -1422,17 +1127,11 @@
         document.getElementById('edit-race-id').value = "";
         document.getElementById('new-item-type').value = "race";
         toggleItemTypeFields(true);
-        ['new-race-name', 'new-race-location', 'new-race-date', 'new-race-deadline', 'new-race-homepage', 'new-race-memo', 'new-race-link-custom'].forEach(id => {
+        ['new-race-name', 'new-race-location', 'new-race-date', 'new-race-deadline', 'new-race-homepage', 'new-race-memo', 'new-race-link-custom', 'etc-free-1', 'etc-free-2', 'etc-free-3'].forEach(id => {
             document.getElementById(id).value = "";
         });
-        ['etc-opt-4', 'etc-opt-5', 'etc-opt-6'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) { el.value = ''; el.disabled = true; }
-        });
-        ['chk-etc-custom-2', 'chk-etc-custom-3', 'chk-etc-custom-4'].forEach(id => {
-            const chk = document.getElementById(id);
-            if (chk) chk.checked = false;
-        });
+        ['etc-opt-4', 'etc-opt-5', 'etc-opt-6'].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ''; el.disabled = true; } });
+        ['chk-etc-custom-2', 'chk-etc-custom-3', 'chk-etc-custom-4'].forEach(id => { const chk = document.getElementById(id); if (chk) chk.checked = false; });
         document.getElementById('new-race-status').value = "자동(날짜기준)";
         document.getElementById('race-form-title').textContent = "새 항목 등록 (마라톤 대회 / 행사 / 기타)";
         document.getElementById('race-save-btn').textContent = "항목 추가하기";
@@ -1450,6 +1149,9 @@
         const homepageLabel = homepage ? getSelectedLinkLabel(itemType) : "";
         const memo = document.getElementById('new-race-memo').value.trim();
         const status = document.getElementById('new-race-status').value;
+        const etcNotes = itemType === 'etc'
+            ? ['etc-free-1', 'etc-free-2', 'etc-free-3'].map(id => document.getElementById(id).value)
+            : ['', '', ''];
 
         if (!name) return alert("명칭은 필수 입력입니다.");
         if (itemType !== 'etc' && !date) return alert("대회/행사의 일자는 필수 입력입니다.");
@@ -1459,39 +1161,23 @@
             const chks = document.querySelectorAll('.etc-opt-chk');
             const ids = ['etc-opt-1', 'etc-opt-2', 'etc-opt-3', 'etc-opt-4', 'etc-opt-5', 'etc-opt-6'];
             chks.forEach((chk, i) => {
-                if (chk.checked) {
-                    const v = document.getElementById(ids[i]).value.trim();
-                    if (v) selectedCourses.push(v);
-                }
+                if (chk.checked) { const v = document.getElementById(ids[i]).value.trim(); if (v) selectedCourses.push(v); }
             });
             if (selectedCourses.length === 0) selectedCourses = ['찬성', '반대'];
         } else if (itemType === 'event') {
             const chks = document.querySelectorAll('.event-opt-chk');
             chks.forEach((chk, idx) => {
                 if (!chk.checked) return;
-                const optName = idx === 0 ? document.getElementById('event-opt-1').value.trim()
-                    : idx === 1 ? document.getElementById('event-opt-2').value.trim()
-                    : idx === 2 ? document.getElementById('ev-custom-1-name').value.trim()
-                    : document.getElementById('ev-custom-2-name').value.trim();
-                const optPrice = idx === 0 ? document.getElementById('price-ev-1').value.trim()
-                    : idx === 1 ? document.getElementById('price-ev-2').value.trim()
-                    : idx === 2 ? document.getElementById('price-ev-custom-1').value.trim()
-                    : document.getElementById('price-ev-custom-2').value.trim();
+                const optName = idx === 0 ? document.getElementById('event-opt-1').value.trim() : idx === 1 ? document.getElementById('event-opt-2').value.trim() : idx === 2 ? document.getElementById('ev-custom-1-name').value.trim() : document.getElementById('ev-custom-2-name').value.trim();
+                const optPrice = idx === 0 ? document.getElementById('price-ev-1').value.trim() : idx === 1 ? document.getElementById('price-ev-2').value.trim() : idx === 2 ? document.getElementById('price-ev-custom-1').value.trim() : document.getElementById('price-ev-custom-2').value.trim();
                 if (optName) selectedCourses.push(`${optName}(${optPrice || '0'}원)`);
             });
         } else {
             const chks = document.querySelectorAll('.race-course-chk');
             chks.forEach((chk, idx) => {
                 if (!chk.checked) return;
-                const cName = idx === 0 ? '5km' : idx === 1 ? '10km' : idx === 2 ? '하프' : idx === 3 ? '풀코스'
-                    : idx === 4 ? document.getElementById('custom-course-1-name').value.trim()
-                    : document.getElementById('custom-course-2-name').value.trim();
-                const cPrice = idx === 0 ? document.getElementById('price-5km').value.trim()
-                    : idx === 1 ? document.getElementById('price-10km').value.trim()
-                    : idx === 2 ? document.getElementById('price-half').value.trim()
-                    : idx === 3 ? document.getElementById('price-full').value.trim()
-                    : idx === 4 ? document.getElementById('price-custom-1').value.trim()
-                    : document.getElementById('price-custom-2').value.trim();
+                const cName = idx === 0 ? '5km' : idx === 1 ? '10km' : idx === 2 ? '하프' : idx === 3 ? '풀코스' : idx === 4 ? document.getElementById('custom-course-1-name').value.trim() : document.getElementById('custom-course-2-name').value.trim();
+                const cPrice = idx === 0 ? document.getElementById('price-5km').value.trim() : idx === 1 ? document.getElementById('price-10km').value.trim() : idx === 2 ? document.getElementById('price-half').value.trim() : idx === 3 ? document.getElementById('price-full').value.trim() : idx === 4 ? document.getElementById('price-custom-1').value.trim() : document.getElementById('price-custom-2').value.trim();
                 if (cName) selectedCourses.push(`${cName}(${cPrice || '50,000'}원)`);
             });
         }
@@ -1501,11 +1187,11 @@
 
         if (!raceId) {
             const tempId = "race_" + Date.now();
-            globalRaces.push({ id: tempId, itemType, name, location, date, deadline, homepage, homepageLabel, memo, courses: coursesStr, status });
+            globalRaces.push({ id: tempId, itemType, name, location, date, deadline, homepage, homepageLabel, memo, etcNotes, courses: coursesStr, status });
             selectedRaceId = tempId;
         } else {
             const target = globalRaces.find(r => r.id === raceId);
-            if (target) Object.assign(target, { itemType, name, location, date, deadline, homepage, homepageLabel, memo, courses: coursesStr, status });
+            if (target) Object.assign(target, { itemType, name, location, date, deadline, homepage, homepageLabel, memo, etcNotes, courses: coursesStr, status });
         }
 
         saveCacheData({ members: globalMembers, races: globalRaces, applications: globalApplications, adminPassword });
@@ -1513,7 +1199,8 @@
         resetRaceForm();
         alert(raceId ? "수정되었습니다." : `[${name}] 항목이 등록되었습니다.`);
 
-        const packedLocation = packLocationWithExtra(location, homepage, homepageLabel, memo);
+        const packedMemo = packEtcMemo(memo, etcNotes);
+        const packedLocation = packLocationWithExtra(location, homepage, homepageLabel, packedMemo);
         fetch(`${API_URL}?action=saveRace&raceId=${encodeURIComponent(raceId || '')}&itemType=${encodeURIComponent(itemType)}&raceName=${encodeURIComponent(name)}&location=${encodeURIComponent(packedLocation)}&date=${encodeURIComponent(date)}&deadline=${encodeURIComponent(deadline)}&courses=${encodeURIComponent(coursesStr)}&status=${encodeURIComponent(status)}`).catch(() => {});
     }
 
@@ -1544,15 +1231,7 @@
     function renderAdminMemberList() {
         const listDiv = document.getElementById('admin-member-list');
         if (!listDiv) return;
-        listDiv.innerHTML = globalMembers.map(m => `
-            <div class="member-admin-row">
-                <div style="font-size:0.82rem;"><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.gender)}, ${escapeHtml(m.birth)}, 👕${escapeHtml(m.size)})</div>
-                <div style="display:flex; gap:4px;">
-                    <button class="member-edit-btn" data-name="${escapeHtml(m.name)}" style="background:#2563eb; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:0.72rem;">수정</button>
-                    <button class="member-del-btn" data-name="${escapeHtml(m.name)}" style="background:#dc2626; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:0.72rem;">삭제</button>
-                </div>
-            </div>
-        `).join('');
+        listDiv.innerHTML = globalMembers.map(m => `<div class="member-admin-row"><div style="font-size:0.82rem;"><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.gender)}, ${escapeHtml(m.birth)}, 👕${escapeHtml(m.size)})</div><div style="display:flex; gap:4px;"><button class="member-edit-btn" data-name="${escapeHtml(m.name)}" style="background:#2563eb; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:0.72rem;">수정</button><button class="member-del-btn" data-name="${escapeHtml(m.name)}" style="background:#dc2626; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:0.72rem;">삭제</button></div></div>`).join('');
         listDiv.querySelectorAll('.member-edit-btn').forEach(btn => btn.onclick = () => editMember(btn.getAttribute('data-name')));
         listDiv.querySelectorAll('.member-del-btn').forEach(btn => btn.onclick = () => removeMember(btn.getAttribute('data-name')));
     }
@@ -1599,53 +1278,22 @@
         document.getElementById('admin-open-btn').onclick = toggleAdminMode;
         document.getElementById('admin-close-btn').onclick = toggleAdminMode;
 
-        document.getElementById('chk-custom-1').onchange = () => {
-            const c = document.getElementById('chk-custom-1').checked;
-            document.getElementById('custom-course-1-name').disabled = !c;
-            document.getElementById('price-custom-1').disabled = !c;
-        };
-        document.getElementById('chk-custom-2').onchange = () => {
-            const c = document.getElementById('chk-custom-2').checked;
-            document.getElementById('custom-course-2-name').disabled = !c;
-            document.getElementById('price-custom-2').disabled = !c;
-        };
-        document.getElementById('chk-ev-custom-1').onchange = () => {
-            const c = document.getElementById('chk-ev-custom-1').checked;
-            document.getElementById('ev-custom-1-name').disabled = !c;
-            document.getElementById('price-ev-custom-1').disabled = !c;
-        };
-        document.getElementById('chk-ev-custom-2').onchange = () => {
-            const c = document.getElementById('chk-ev-custom-2').checked;
-            document.getElementById('ev-custom-2-name').disabled = !c;
-            document.getElementById('price-ev-custom-2').disabled = !c;
-        };
-        [
-            ['chk-etc-custom-1', 'etc-opt-3'],
-            ['chk-etc-custom-2', 'etc-opt-4'],
-            ['chk-etc-custom-3', 'etc-opt-5'],
-            ['chk-etc-custom-4', 'etc-opt-6']
-        ].forEach(([chkId, inputId]) => {
+        document.getElementById('chk-custom-1').onchange = () => { const c = document.getElementById('chk-custom-1').checked; document.getElementById('custom-course-1-name').disabled = !c; document.getElementById('price-custom-1').disabled = !c; };
+        document.getElementById('chk-custom-2').onchange = () => { const c = document.getElementById('chk-custom-2').checked; document.getElementById('custom-course-2-name').disabled = !c; document.getElementById('price-custom-2').disabled = !c; };
+        document.getElementById('chk-ev-custom-1').onchange = () => { const c = document.getElementById('chk-ev-custom-1').checked; document.getElementById('ev-custom-1-name').disabled = !c; document.getElementById('price-ev-custom-1').disabled = !c; };
+        document.getElementById('chk-ev-custom-2').onchange = () => { const c = document.getElementById('chk-ev-custom-2').checked; document.getElementById('ev-custom-2-name').disabled = !c; document.getElementById('price-ev-custom-2').disabled = !c; };
+        [['chk-etc-custom-1', 'etc-opt-3'], ['chk-etc-custom-2', 'etc-opt-4'], ['chk-etc-custom-3', 'etc-opt-5'], ['chk-etc-custom-4', 'etc-opt-6']].forEach(([chkId, inputId]) => {
             const chk = document.getElementById(chkId);
             const inp = document.getElementById(inputId);
-            if (chk && inp) {
-                chk.onchange = () => {
-                    inp.disabled = !chk.checked;
-                    if (chk.checked) inp.focus();
-                };
-            }
+            if (chk && inp) chk.onchange = () => { inp.disabled = !chk.checked; if (chk.checked) inp.focus(); };
         });
     }
 
     function initApp() {
         initEventBindings();
         const cached = loadCacheData();
-        if (cached) {
-            applyDataPayload(cached, true);
-            refreshUI();
-            fetchServerData(true, true);
-        } else {
-            fetchServerData(false, true);
-        }
+        if (cached) { applyDataPayload(cached, true); refreshUI(); fetchServerData(true, true); }
+        else fetchServerData(false, true);
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
