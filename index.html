@@ -1,3 +1,13 @@
+
+
+
+이실권
+
+
+복사골_TOTAL_코딩_홈아이콘적용
+
+내보내기
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -268,7 +278,12 @@
 
 <div class="container">
     <div style="text-align:center;margin-bottom:8px;">
-        <a href="https://morningrun.github.io/" aria-label="홈으로 이동" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;text-decoration:none;font-size:17px;">🏠</a>
+        <a href="https://morningrun.github.io/" aria-label="홈으로 이동" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;text-decoration:none;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20h14V9.5"></path>
+            </svg>
+        </a>
     </div>
 
     <div class="main-title-box">
@@ -1510,27 +1525,4 @@
 
         document.getElementById('chk-custom-1').onchange = () => { const c = document.getElementById('chk-custom-1').checked; document.getElementById('custom-course-1-name').disabled = !c; document.getElementById('price-custom-1').disabled = !c; };
         document.getElementById('chk-custom-2').onchange = () => { const c = document.getElementById('chk-custom-2').checked; document.getElementById('custom-course-2-name').disabled = !c; document.getElementById('price-custom-2').disabled = !c; };
-        document.getElementById('chk-ev-custom-1').onchange = () => { const c = document.getElementById('chk-ev-custom-1').checked; document.getElementById('ev-custom-1-name').disabled = !c; document.getElementById('price-ev-custom-1').disabled = !c; };
-        document.getElementById('chk-ev-custom-2').onchange = () => { const c = document.getElementById('chk-ev-custom-2').checked; document.getElementById('ev-custom-2-name').disabled = !c; document.getElementById('price-ev-custom-2').disabled = !c; };
-        [['chk-etc-custom-1', 'etc-opt-3'], ['chk-etc-custom-2', 'etc-opt-4'], ['chk-etc-custom-3', 'etc-opt-5'], ['chk-etc-custom-4', 'etc-opt-6']].forEach(([chkId, inputId]) => {
-            const chk = document.getElementById(chkId);
-            const inp = document.getElementById(inputId);
-            if (chk && inp) chk.onchange = () => { inp.disabled = !chk.checked; if (chk.checked) inp.focus(); };
-        });
-
-        initSwipeGesture();
-    }
-
-    function initApp() {
-        initEventBindings();
-        const cached = loadCacheData();
-        if (cached) { applyDataPayload(cached, true); refreshUI(); fetchServerData(true, true); }
-        else fetchServerData(false, true);
-    }
-
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
-    else initApp();
-</script>
-
-</body>
-</html>
+        document.getElementById('chk-ev-custom-1').onchange = () => { const c = document.getElementById('chk-e
