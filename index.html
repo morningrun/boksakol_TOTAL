@@ -239,15 +239,15 @@
         .race-admin-row { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
         .race-admin-row:last-child { margin-bottom: 0; }
 
-        .member-roster-card { background:#ffffff; padding:7px 9px; border-radius:8px; margin-bottom:5px; border:1.5px solid #cbd5e1; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+        .member-roster-card { background:#ffffff; padding:7px 9px; border-radius:8px; margin-bottom:5px; border:1.5px solid #cbd5e1; }
         .member-roster-top { display:flex; justify-content:space-between; align-items:center; gap:4px; min-width:0; }
-        .member-roster-left { display:flex; align-items:center; gap:4px; min-width:0; flex:1 1 auto; overflow:hidden; }
+        .member-roster-left { display:flex; align-items:center; gap:4px; min-width:0; flex:1 1 auto; }
         .member-roster-right { display:flex; align-items:center; gap:4px; flex-shrink:0; }
-        .member-roster-seq { color:#64748b; font-weight:800; font-size:0.76rem; flex-shrink:0; }
-        .member-roster-name { color:#0f172a; font-size:0.86rem; font-weight:800; white-space:nowrap; flex-shrink:0; }
-        .member-roster-age { font-size:0.68rem; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 5px; border-radius:4px; white-space:nowrap; flex-shrink:0; }
-        .member-roster-size { font-weight:800; color:#0284c7; font-size:0.74rem; white-space:nowrap; flex-shrink:0; }
-        .member-roster-meta { font-size:0.75rem; color:#475569; padding-left:16px; margin-top:3px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .member-roster-seq { color:#64748b; font-weight:800; font-size:0.75rem; flex-shrink:0; }
+        .member-roster-name { color:#0f172a; font-size:0.86rem; font-weight:800; white-space:nowrap; }
+        .member-roster-age { font-size:0.68rem; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 5px; border-radius:4px; white-space:nowrap; }
+        .member-roster-size { font-weight:800; color:#0284c7; font-size:0.74rem; white-space:nowrap; }
+        .member-roster-meta { font-size:0.74rem; color:#334155; padding-left:14px; margin-top:4px; line-height:1.45; white-space:normal; word-break:break-all; }
         .member-action-btn { border:none; padding:3px 6px; border-radius:4px; font-size:0.69rem; font-weight:800; cursor:pointer; color:#ffffff; white-space:nowrap; flex-shrink:0; }
         .member-action-btn.edit { background:#2563eb; }
         .member-action-btn.del { background:#dc2626; }
@@ -1140,7 +1140,7 @@
 
         listWrapper.innerHTML = `<div style="font-weight:800; font-size:0.84rem; margin-bottom:4px; color:#e2e8f0;">회원 명부 (${rows.length}명)</div><div class="apply-group-scroll">` + rows.map(({ m, seq }) => {
             const age = calculateAge(m);
-            const joinText = (m.join && m.join !== "-") ? ` 가입: ${escapeHtml(m.join)}` : "";
+            const joinText = (m.join && m.join !== "-") ? ` / 가입 ${escapeHtml(m.join)}` : "";
             return `
                 <div class="member-roster-card">
                     <div class="member-roster-top">
@@ -1156,7 +1156,7 @@
                         </div>
                     </div>
                     <div class="member-roster-meta">
-                        생일: ${escapeHtml(m.birth || '-')} · 성별: ${escapeHtml(m.gender || '-')} · 연락처: ${escapeHtml(m.phone || '-')}${joinText}
+                        생일 ${escapeHtml(m.birth || '-')} / ${escapeHtml(m.gender || '-')} / ${escapeHtml(m.phone || '-')}${joinText}
                     </div>
                 </div>
             `;
