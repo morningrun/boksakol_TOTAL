@@ -239,8 +239,16 @@
         .race-admin-row { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
         .race-admin-row:last-child { margin-bottom: 0; }
 
-        .member-roster-card { background:#ffffff; padding:10px 12px; border-radius:10px; margin-bottom:8px; border:1.5px solid #cbd5e1; box-shadow:0 1px 3px rgba(15,23,42,0.03); }
-        .member-action-btn { border:none; padding:4px 8px; border-radius:5px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#ffffff; }
+        .member-roster-card { background:#ffffff; padding:7px 9px; border-radius:8px; margin-bottom:5px; border:1.5px solid #cbd5e1; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+        .member-roster-top { display:flex; justify-content:space-between; align-items:center; gap:4px; min-width:0; }
+        .member-roster-left { display:flex; align-items:center; gap:4px; min-width:0; flex:1 1 auto; overflow:hidden; }
+        .member-roster-right { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+        .member-roster-seq { color:#64748b; font-weight:800; font-size:0.76rem; flex-shrink:0; }
+        .member-roster-name { color:#0f172a; font-size:0.86rem; font-weight:800; white-space:nowrap; flex-shrink:0; }
+        .member-roster-age { font-size:0.68rem; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 5px; border-radius:4px; white-space:nowrap; flex-shrink:0; }
+        .member-roster-size { font-weight:800; color:#0284c7; font-size:0.74rem; white-space:nowrap; flex-shrink:0; }
+        .member-roster-meta { font-size:0.75rem; color:#475569; padding-left:16px; margin-top:3px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .member-action-btn { border:none; padding:3px 6px; border-radius:4px; font-size:0.69rem; font-weight:800; cursor:pointer; color:#ffffff; white-space:nowrap; flex-shrink:0; }
         .member-action-btn.edit { background:#2563eb; }
         .member-action-btn.del { background:#dc2626; }
         
@@ -1130,26 +1138,25 @@
                 return [m.name, m.phone, m.birth, m.join, m.gender, m.size].some(v => String(v || "").toLowerCase().includes(keyword));
             });
 
-        listWrapper.innerHTML = `<div style="font-weight:800; font-size:0.9rem; margin-bottom:4px; color:#e2e8f0;">회원 명부 (${rows.length}명)</div><div class="apply-group-scroll">` + rows.map(({ m, seq }) => {
+        listWrapper.innerHTML = `<div style="font-weight:800; font-size:0.84rem; margin-bottom:4px; color:#e2e8f0;">회원 명부 (${rows.length}명)</div><div class="apply-group-scroll">` + rows.map(({ m, seq }) => {
             const age = calculateAge(m);
             const joinText = (m.join && m.join !== "-") ? ` 가입: ${escapeHtml(m.join)}` : "";
             return `
                 <div class="member-roster-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                        <div style="display:flex; align-items:center; gap:6px; font-size:0.98rem;">
-                            <span style="color:#64748b; font-weight:800;">${seq}.</span>
-                            <strong style="color:#0f172a;">${escapeHtml(m.name)}</strong>
-                            ${age !== null ? `<span style="font-size:0.74rem; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 6px; border-radius:5px;">만 ${age}세</span>` : ''}
+                    <div class="member-roster-top">
+                        <div class="member-roster-left">
+                            <span class="member-roster-seq">${seq}.</span>
+                            <strong class="member-roster-name">${escapeHtml(m.name)}</strong>
+                            ${age !== null ? `<span class="member-roster-age">만 ${age}세</span>` : ''}
                         </div>
-                        <div style="display:flex; align-items:center; gap:6px;">
-                            <span style="font-weight:800; color:#0284c7; font-size:0.86rem; white-space:nowrap;">👕 ${escapeHtml(m.size || '-')}호</span>
+                        <div class="member-roster-right">
+                            <span class="member-roster-size">👕${escapeHtml(m.size || '-')}호</span>
                             <button class="member-action-btn edit member-edit-btn" data-name="${escapeHtml(m.name)}">수정</button>
                             <button class="member-action-btn del member-del-btn" data-name="${escapeHtml(m.name)}">삭제</button>
                         </div>
                     </div>
-                    <div style="font-size:0.82rem; color:#475569; padding-left:22px; margin-top:4px; line-height:1.45;">
-                        <div>생일: ${escapeHtml(m.birth || '-')} 성별: ${escapeHtml(m.gender || '-')}</div>
-                        <div>연락처: ${escapeHtml(m.phone || '-')}${joinText}</div>
+                    <div class="member-roster-meta">
+                        생일: ${escapeHtml(m.birth || '-')} · 성별: ${escapeHtml(m.gender || '-')} · 연락처: ${escapeHtml(m.phone || '-')}${joinText}
                     </div>
                 </div>
             `;
