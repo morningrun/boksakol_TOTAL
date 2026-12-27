@@ -236,8 +236,13 @@
         }
         
         #admin-race-list { max-height: 280px; overflow-y: auto; border: 1px solid #334155; border-radius: 10px; background: #0f172a; padding: 8px; }
-        .race-admin-row, .member-admin-row { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+        .race-admin-row { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
         .race-admin-row:last-child { margin-bottom: 0; }
+
+        .member-roster-card { background:#ffffff; padding:10px 12px; border-radius:10px; margin-bottom:8px; border:1.5px solid #cbd5e1; box-shadow:0 1px 3px rgba(15,23,42,0.03); }
+        .member-action-btn { border:none; padding:4px 8px; border-radius:5px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#ffffff; }
+        .member-action-btn.edit { background:#2563eb; }
+        .member-action-btn.del { background:#dc2626; }
         
         .excel-down-btn { background: var(--success); color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.95rem; margin-top: 10px; }
         .excel-down-btn.blue { background: #2563eb; }
@@ -303,7 +308,7 @@
             <button class="excel-down-btn blue" id="members-excel-down-btn">전체 회원명부 엑셀(CSV) 다운로드 (명부 순서·전체 정보)</button>
         </div>
 
-        <h3 style="margin-top:14px;">전체 회원현황 (관리자 전용 · 통계 및 명부)</h3>
+        <h3 style="margin-top:14px;">전체 회원현황 (관리자 전용 · 통계 및 명부 수정/삭제)</h3>
         <div id="member-stats-summary"></div>
         <div class="search-box" style="margin-top:10px;">
             <input type="text" id="members-search-input" class="search-input" placeholder="🔍 회원 이름·연락처·가입년월 검색" oninput="renderAllMembersTab()">
@@ -414,9 +419,6 @@
             <select id="admin-add-size"><option value="90">90호</option><option value="95" selected>95호</option><option value="100">100호</option><option value="105">105호</option><option value="110">110호</option></select>
             <button id="member-add-btn" style="background:#059669; color:white; border:none; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">회원 등록하기</button>
         </div>
-
-        <h3 style="margin-top:16px;">전체 회원 정보 관리 (수정/삭제)</h3>
-        <div id="admin-member-list" style="max-height:250px; overflow-y:auto; margin-top:6px;"></div>
 
         <h3 style="margin-top:16px;">관리자 비밀번호 변경</h3>
         <div style="display:flex; gap:6px;">
@@ -765,7 +767,6 @@
         if (!document.getElementById('admin-panel').classList.contains('hidden')) {
             renderAllMembersTab();
             renderAdminRaceList();
-            renderAdminMemberList();
         }
     }
 
@@ -1133,14 +1134,18 @@
             const age = calculateAge(m);
             const joinText = (m.join && m.join !== "-") ? ` 가입: ${escapeHtml(m.join)}` : "";
             return `
-                <div style="background:#ffffff; padding:10px 12px; border-radius:10px; margin-bottom:8px; border:1.5px solid #cbd5e1; box-shadow:0 1px 3px rgba(15,23,42,0.03);">
+                <div class="member-roster-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                         <div style="display:flex; align-items:center; gap:6px; font-size:0.98rem;">
                             <span style="color:#64748b; font-weight:800;">${seq}.</span>
                             <strong style="color:#0f172a;">${escapeHtml(m.name)}</strong>
                             ${age !== null ? `<span style="font-size:0.74rem; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 6px; border-radius:5px;">만 ${age}세</span>` : ''}
                         </div>
-                        <span style="font-weight:800; color:#0284c7; font-size:0.86rem; white-space:nowrap;">👕 ${escapeHtml(m.size || '-')}호</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="font-weight:800; color:#0284c7; font-size:0.86rem; white-space:nowrap;">👕 ${escapeHtml(m.size || '-')}호</span>
+                            <button class="member-action-btn edit member-edit-btn" data-name="${escapeHtml(m.name)}">수정</button>
+                            <button class="member-action-btn del member-del-btn" data-name="${escapeHtml(m.name)}">삭제</button>
+                        </div>
                     </div>
                     <div style="font-size:0.82rem; color:#475569; padding-left:22px; margin-top:4px; line-height:1.45;">
                         <div>생일: ${escapeHtml(m.birth || '-')} 성별: ${escapeHtml(m.gender || '-')}</div>
@@ -1149,6 +1154,9 @@
                 </div>
             `;
         }).join('') + `</div>`;
+
+        listWrapper.querySelectorAll('.member-edit-btn').forEach(btn => btn.onclick = () => editMember(btn.getAttribute('data-name')));
+        listWrapper.querySelectorAll('.member-del-btn').forEach(btn => btn.onclick = () => removeMember(btn.getAttribute('data-name')));
         updateSwipeWrapperHeight();
     }
 
@@ -1205,7 +1213,6 @@
                 panel.classList.remove('hidden');
                 renderAllMembersTab();
                 renderAdminRaceList();
-                renderAdminMemberList();
                 panel.scrollIntoView({ behavior: 'smooth' });
             } else if (pwd !== null) alert("비밀번호가 틀렸습니다!");
         } else panel.classList.add('hidden');
@@ -1412,14 +1419,6 @@
         fetch(`${API_URL}?action=saveMember&oldName=${encodeURIComponent(name)}&name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&birth=${encodeURIComponent(birth)}&gender=${encodeURIComponent(gender)}&join=${encodeURIComponent(join)}&size=${encodeURIComponent(size)}`).catch(() => {});
     }
 
-    function renderAdminMemberList() {
-        const listDiv = document.getElementById('admin-member-list');
-        if (!listDiv) return;
-        listDiv.innerHTML = globalMembers.map((m, idx) => `<div class="member-admin-row"><div style="font-size:0.82rem;"><strong>${idx + 1}. ${escapeHtml(m.name)}</strong> (${escapeHtml(m.gender)}, ${escapeHtml(m.birth)}, 👕${escapeHtml(m.size)})</div><div style="display:flex; gap:4px;"><button class="member-edit-btn" data-name="${escapeHtml(m.name)}" style="background:#2563eb; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:0.72rem; cursor:pointer;">수정</button><button class="member-del-btn" data-name="${escapeHtml(m.name)}" style="background:#dc2626; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:0.72rem; cursor:pointer;">삭제</button></div></div>`).join('');
-        listDiv.querySelectorAll('.member-edit-btn').forEach(btn => btn.onclick = () => editMember(btn.getAttribute('data-name')));
-        listDiv.querySelectorAll('.member-del-btn').forEach(btn => btn.onclick = () => removeMember(btn.getAttribute('data-name')));
-    }
-
     async function editMember(oldName) {
         const m = globalMembers.find(item => item.name === oldName);
         if (!m) return;
@@ -1436,8 +1435,23 @@
     }
 
     async function removeMember(name) {
-        if (!confirm(`[${name}] 회원을 삭제하시겠습니까?`)) return;
         const cleanName = String(name || "").trim();
+        if (!cleanName) return;
+        const firstOk = confirm(
+            `[회원 삭제 최종 확인]\n\n` +
+            `'${cleanName}' 님을 회원명부에서 삭제하시겠습니까?\n` +
+            `삭제 시 접수 내역에서도 제외되며 되돌리기 어렵습니다.`
+        );
+        if (!firstOk) return;
+
+        const finalText = prompt(
+            `실수 방지를 위해 삭제할 회원 이름 '${cleanName}' 또는 'DELETE'를 정확히 입력하세요.`
+        );
+        if (finalText === null) return;
+        if (finalText.trim() !== cleanName && finalText.trim().toUpperCase() !== "DELETE") {
+            return alert("입력값이 일치하지 않아 삭제가 취소되었습니다.");
+        }
+
         globalMembers = globalMembers.filter(m => String(m.name || "").trim() !== cleanName);
         Object.keys(globalApplications).forEach(raceId => {
             if (globalApplications[raceId] && globalApplications[raceId][cleanName]) {
@@ -1448,6 +1462,7 @@
         saveDeletedMembers(deleted);
         saveCacheData({ members: globalMembers, races: globalRaces, applications: globalApplications, adminPassword });
         refreshUI();
+        alert(`'${cleanName}' 님이 회원명부에서 삭제되었습니다.`);
         try {
             await fetch(`${API_URL}?action=deleteMember&name=${encodeURIComponent(cleanName)}`);
         } catch (e) {
