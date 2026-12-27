@@ -247,7 +247,8 @@
         .member-roster-name { color:#0f172a; font-size:0.86rem; font-weight:800; white-space:nowrap; }
         .member-roster-age { font-size:0.68rem; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:1px 5px; border-radius:4px; white-space:nowrap; }
         .member-roster-size { font-weight:800; color:#0284c7; font-size:0.74rem; white-space:nowrap; }
-        .member-roster-meta { font-size:0.74rem; color:#334155; padding-left:14px; margin-top:4px; line-height:1.45; white-space:normal; word-break:break-all; }
+        .member-roster-meta { font-size:0.74rem; color:#334155; padding-left:14px; margin-top:4px; line-height:1.4; white-space:normal; word-break:break-all; }
+        .member-roster-join { font-size:0.73rem; color:#475569; padding-left:14px; margin-top:2px; line-height:1.35; font-weight:700; }
         .member-action-btn { border:none; padding:3px 6px; border-radius:4px; font-size:0.69rem; font-weight:800; cursor:pointer; color:#ffffff; white-space:nowrap; flex-shrink:0; }
         .member-action-btn.edit { background:#2563eb; }
         .member-action-btn.del { background:#dc2626; }
@@ -1140,7 +1141,9 @@
 
         listWrapper.innerHTML = `<div style="font-weight:800; font-size:0.84rem; margin-bottom:4px; color:#e2e8f0;">회원 명부 (${rows.length}명)</div><div class="apply-group-scroll">` + rows.map(({ m, seq }) => {
             const age = calculateAge(m);
-            const joinText = (m.join && m.join !== "-") ? ` / 가입 ${escapeHtml(m.join)}` : "";
+            const joinHtml = (m.join && m.join !== "-")
+                ? `<div class="member-roster-join">가입: ${escapeHtml(m.join)}</div>`
+                : "";
             return `
                 <div class="member-roster-card">
                     <div class="member-roster-top">
@@ -1156,8 +1159,9 @@
                         </div>
                     </div>
                     <div class="member-roster-meta">
-                        생일 ${escapeHtml(m.birth || '-')} / ${escapeHtml(m.gender || '-')} / ${escapeHtml(m.phone || '-')}${joinText}
+                        생일 ${escapeHtml(m.birth || '-')} / ${escapeHtml(m.gender || '-')} / ${escapeHtml(m.phone || '-')}
                     </div>
+                    ${joinHtml}
                 </div>
             `;
         }).join('') + `</div>`;
