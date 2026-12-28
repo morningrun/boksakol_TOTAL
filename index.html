@@ -1167,13 +1167,30 @@
         const currentRace = globalRaces.find(r => r.id === selectedRaceId);
         if (!currentRace) return alert("항목을 선택해주세요.");
         const raceApps = globalApplications[selectedRaceId] || {};
-        const list = globalMembers.filter(m => raceApps[m.name]);
-        if (list.length === 0) return alert("데이터가 없습니다.");
-        let csv = "\uFEFF" + ["번호","선택항목","이름","생년월일","만나이","성별","핸드폰번호","가입년월","옷사이즈","명칭"].map(csvCell).join(",") + "\n";
-        list.forEach((m, idx) => {
-            const age = calculateAge(m);
-            const courseName = raceApps[m.name].replace(/\s*\(.*?원\)/g, "").trim();
-            csv += [idx + 1, courseName, m.name, m.birth || "-", age !== null ? age : "-", m.gender || "-", m.phone || "-", m.join || "-", m.size || "-", currentRace.name].map(csvCell).join(",") + "\n";
+        const memberMap = new Map(globalMembers.map(m => [String(m.name || "").trim(), m]));
+        const applicantNames = Object.keys(raceApps).map(n => String(n || "").trim()).filter(Boolean);
+        if (applicantNames.length === 0) return alert("데이터가 없습니다.");
+
+        applicantNames.sort((a, b) => a.localeCompare(b, 'ko'));
+        let csv = "\uFEFF" + ["번호","선택항목","이름","회원구분","생년월일","만나이","성별","핸드폰번호","가입년월","옷사이즈","명칭"].map(csvCell).join(",") + "\n";
+        applicantNames.forEach((name, idx) => {
+            const m = memberMap.get(name);
+            const statusLabel = m ? "활동" : "탈퇴/명부제외";
+            const age = m ? calculateAge(m) : null;
+            const courseName = String(raceApps[name] || "").replace(/\s*\(.*?원\)/g, "").trim();
+            csv += [
+                idx + 1,
+                courseName,
+                name,
+                statusLabel,
+                m?.birth || "-",
+                age !== null ? age : "-",
+                m?.gender || "-",
+                m?.phone || "-",
+                m?.join || "-",
+                m?.size || "-",
+                currentRace.name
+            ].map(csvCell).join(",") + "\n";
         });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement("a");
@@ -1442,8 +1459,8 @@
         if (!cleanName) return;
         const firstOk = confirm(
             `[회원 삭제 최종 확인]\n\n` +
-            `'${cleanName}' 님을 회원명부에서 삭제하시겠습니까?\n` +
-            `삭제 시 접수 내역에서도 제외되며 되돌리기 어렵습니다.`
+            `'${cleanName}' 님을 회원명부에서 제외하시겠습니까?\n` +
+            `과거 대회·행사 신청 현황 및 엑셀 기록은 그대로 보존되며, 이후 신규 접수 대상에서만 제외됩니다.`
         );
         if (!firstOk) return;
 
@@ -1455,19 +1472,15 @@
             return alert("입력값이 일치하지 않아 삭제가 취소되었습니다.");
         }
 
+        // 회원명부에서만 제외하고 과거 신청 데이터(globalApplications)는 삭제하지 않음
         globalMembers = globalMembers.filter(m => String(m.name || "").trim() !== cleanName);
-        Object.keys(globalApplications).forEach(raceId => {
-            if (globalApplications[raceId] && globalApplications[raceId][cleanName]) {
-                delete globalApplications[raceId][cleanName];
-            }
-        });
         const deleted = Array.from(new Set([...loadDeletedMembers(), cleanName]));
         saveDeletedMembers(deleted);
         saveCacheData({ members: globalMembers, races: globalRaces, applications: globalApplications, adminPassword });
         refreshUI();
-        alert(`'${cleanName}' 님이 회원명부에서 삭제되었습니다.`);
+        alert(`'${cleanName}' 님이 회원명부에서 제외되었습니다. (과거 신청 기록은 유지됨)`);
         try {
-            await fetch(`${API_URL}?action=deleteMember&name=${encodeURIComponent(cleanName)}`);
+            await fetch(`${API_URL}?action=deleteMember&name=${encodeURIComponent(cleanName)}&keepHistory=1`);
         } catch (e) {
             console.warn("서버 회원 삭제 요청 실패:", e);
         }
